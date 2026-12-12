@@ -1,6 +1,6 @@
 package domain.unit;
 
-import domain.ExpectingPositionVisitor;
+import domain.MockPositionVisitor;
 import domain.PlayArea;
 import domain.Position;
 import org.junit.jupiter.api.Test;
@@ -24,7 +24,7 @@ class PlayAreaTest {
 
     @Test
     void pick_inAOneCellArea_returnsThatCell() {
-        ExpectingPositionVisitor cell = new ExpectingPositionVisitor(new int[]{0, 0});
+        MockPositionVisitor cell = new MockPositionVisitor(new int[]{0, 0});
         PlayArea single = new PlayArea(1, 1);
         Position picked = single.pick();
         picked.accept(cell);

@@ -2,10 +2,10 @@ package application.integration;
 
 import application.ClockEvent;
 import application.DummyGameClock;
-import application.ExpectingGameClock;
+import application.MockGameClock;
 import application.RestartGameUseCase;
-import domain.ExpectingScoreVisitor;
-import domain.ExpectingSnakeVisitor;
+import domain.MockScoreVisitor;
+import domain.MockSnakeVisitor;
 import domain.Food;
 import domain.PlayArea;
 import domain.Snake;
@@ -17,7 +17,7 @@ class RestartGameUseCaseTest {
 
     @Test
     void execute_startsTheClock() {
-        ExpectingGameClock clock = new ExpectingGameClock(ClockEvent.START);
+        MockGameClock clock = new MockGameClock(ClockEvent.START);
         RestartGameUseCase restartGame = new RestartGameUseCase(new Snake(area, food), food, clock);
         restartGame.execute();
         clock.verify();
@@ -26,7 +26,7 @@ class RestartGameUseCaseTest {
     @Test
     void execute_respawnsTheSnake() {
         Snake snake = new Snake(area, food);
-        ExpectingSnakeVisitor cells = new ExpectingSnakeVisitor(
+        MockSnakeVisitor cells = new MockSnakeVisitor(
             new int[]{8, 5}, new int[]{7, 5}, new int[]{6, 5}, new int[]{5, 5});
         RestartGameUseCase restartGame = new RestartGameUseCase(snake, food, new DummyGameClock());
         snake.move();
@@ -38,7 +38,7 @@ class RestartGameUseCaseTest {
     @Test
     void execute_clearsTheScore() {
         Snake snake = new Snake(area, food);
-        ExpectingScoreVisitor points = new ExpectingScoreVisitor(0);
+        MockScoreVisitor points = new MockScoreVisitor(0);
         RestartGameUseCase restartGame = new RestartGameUseCase(snake, food, new DummyGameClock());
         snake.onEat();
         restartGame.execute();

@@ -8,10 +8,10 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public final class ExpectingPositionVisitor implements PositionVisitor {
+public final class MockPositionVisitor implements PositionVisitor {
     private final Deque<int[]> cells;
 
-    public ExpectingPositionVisitor(int[]... cells) {
+    public MockPositionVisitor(int[]... cells) {
         this.cells = new ArrayDeque<>(List.of(cells));
     }
 

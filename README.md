@@ -153,7 +153,7 @@ SnakeGame/
     │   │   └── TurnUpUseCaseTest.java                 # Checks that the snake turns up
     │   ├── ClockEvent.java                            # Clock events the mock clock waits for
     │   ├── DummyGameClock.java                        # Double for tests that don't check the clock
-    │   └── ExpectingGameClock.java                    # Checks that a use case starts or stops the clock, in order
+    │   └── MockGameClock.java                         # Checks that a use case starts or stops the clock, in order
     └── domain/
         ├── integration/
         │   ├── FoodTest.java                          # Checks that the food feeds only a snake whose head reaches it
@@ -164,12 +164,12 @@ SnakeGame/
         │   ├── PositionTest.java                      # Checks how a cell moves and compares itself with others
         │   └── ScoreTest.java                         # Checks that the score counts meals and starts over
         ├── DummyGameListener.java                     # Double for tests that don't check game events
-        ├── ExpectingFoodVisitor.java                  # Checks the cell where the food lies
-        ├── ExpectingGameListener.java                 # Checks the game events a step reports, in order
-        ├── ExpectingPositionVisitor.java              # Checks the cells are visited, in order
-        ├── ExpectingScoreVisitor.java                 # Checks the points the score reports
-        ├── ExpectingSnakeVisitor.java                 # Checks the cells of the snake from head to tail
-        └── GameEvent.java                             # Game events the mock listener waits for
+        ├── GameEvent.java                             # Game events the mock listener waits for
+        ├── MockFoodVisitor.java                       # Checks the cell where the food lies
+        ├── MockGameListener.java                      # Checks the game events a step reports, in order
+        ├── MockPositionVisitor.java                   # Checks the cells are visited, in order
+        ├── MockScoreVisitor.java                      # Checks the points the score reports
+        └── MockSnakeVisitor.java                      # Checks the cells of the snake from head to tail
 ```
 
 ## Design Patterns

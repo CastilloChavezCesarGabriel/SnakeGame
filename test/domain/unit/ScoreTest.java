@@ -1,6 +1,6 @@
 package domain.unit;
 
-import domain.ExpectingScoreVisitor;
+import domain.MockScoreVisitor;
 import domain.Score;
 import org.junit.jupiter.api.Test;
 
@@ -8,7 +8,7 @@ class ScoreTest {
     @Test
     void increment_addsAPoint() {
         Score score = new Score();
-        ExpectingScoreVisitor points = new ExpectingScoreVisitor(1);
+        MockScoreVisitor points = new MockScoreVisitor(1);
         score.increment();
         score.accept(points);
         points.verify();
@@ -17,7 +17,7 @@ class ScoreTest {
     @Test
     void reset_startsTheCountOver() {
         Score score = new Score();
-        ExpectingScoreVisitor points = new ExpectingScoreVisitor(0);
+        MockScoreVisitor points = new MockScoreVisitor(0);
         score.increment();
         score.reset();
         score.accept(points);

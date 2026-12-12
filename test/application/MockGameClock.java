@@ -7,10 +7,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public final class ExpectingGameClock implements GameClock {
+public final class MockGameClock implements GameClock {
     private final Deque<ClockEvent> events;
 
-    public ExpectingGameClock(ClockEvent... events) {
+    public MockGameClock(ClockEvent... events) {
         this.events = new ArrayDeque<>(List.of(events));
     }
 

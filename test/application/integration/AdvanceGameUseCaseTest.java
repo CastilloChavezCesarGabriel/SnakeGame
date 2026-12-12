@@ -3,12 +3,12 @@ package application.integration;
 import application.AdvanceGameUseCase;
 import application.ClockEvent;
 import application.DummyGameClock;
-import application.ExpectingGameClock;
+import application.MockGameClock;
 import domain.Direction;
 import domain.DummyGameListener;
-import domain.ExpectingGameListener;
-import domain.ExpectingScoreVisitor;
-import domain.ExpectingSnakeVisitor;
+import domain.MockGameListener;
+import domain.MockScoreVisitor;
+import domain.MockSnakeVisitor;
 import domain.Food;
 import domain.GameEvent;
 import domain.PlayArea;
@@ -22,7 +22,7 @@ class AdvanceGameUseCaseTest {
 
     @Test
     void execute_whenTheSnakeMovesFreely_tellsTheScreenItAdvanced() {
-        ExpectingGameListener screen = new ExpectingGameListener(GameEvent.ADVANCE);
+        MockGameListener screen = new MockGameListener(GameEvent.ADVANCE);
         Snake snake = new Snake(field, new Food(field));
         AdvanceGameUseCase advanceGame = new AdvanceGameUseCase(snake, new DummyGameClock(), screen);
         advanceGame.execute();
@@ -31,7 +31,7 @@ class AdvanceGameUseCaseTest {
 
     @Test
     void execute_whenTheSnakeLeavesTheArea_stopsTheClock() {
-        ExpectingGameClock clock = new ExpectingGameClock(ClockEvent.STOP);
+        MockGameClock clock = new MockGameClock(ClockEvent.STOP);
         Snake snake = new Snake(corner, new Food(corner));
         AdvanceGameUseCase advanceGame = new AdvanceGameUseCase(snake, clock, new DummyGameListener());
         advanceGame.execute();
@@ -40,7 +40,7 @@ class AdvanceGameUseCaseTest {
 
     @Test
     void execute_whenTheSnakeLeavesTheArea_tellsTheScreenItEnded() {
-        ExpectingGameListener screen = new ExpectingGameListener(GameEvent.END);
+        MockGameListener screen = new MockGameListener(GameEvent.END);
         Snake snake = new Snake(corner, new Food(corner));
         AdvanceGameUseCase advanceGame = new AdvanceGameUseCase(snake, new DummyGameClock(), screen);
         advanceGame.execute();
@@ -51,7 +51,7 @@ class AdvanceGameUseCaseTest {
     void execute_whenTheHeadReachesTheFood_scoresAPoint() {
         Snake snake = new Snake(cell, new Food(cell));
         AdvanceGameUseCase advanceGame = new AdvanceGameUseCase(snake, new DummyGameClock(), new DummyGameListener());
-        ExpectingScoreVisitor points = new ExpectingScoreVisitor(1);
+        MockScoreVisitor points = new MockScoreVisitor(1);
         steer(snake, advanceGame, Direction.UP, 5);
         steer(snake, advanceGame, Direction.LEFT, 8);
         snake.tally(points);
@@ -62,7 +62,7 @@ class AdvanceGameUseCaseTest {
     void execute_afterEating_growsTheSnake() {
         Snake snake = new Snake(cell, new Food(cell));
         AdvanceGameUseCase advanceGame = new AdvanceGameUseCase(snake, new DummyGameClock(), new DummyGameListener());
-        ExpectingSnakeVisitor cells = new ExpectingSnakeVisitor(
+        MockSnakeVisitor cells = new MockSnakeVisitor(
             new int[]{-1, 0}, new int[]{0, 0}, new int[]{1, 0}, new int[]{2, 0}, new int[]{3, 0});
         steer(snake, advanceGame, Direction.UP, 5);
         steer(snake, advanceGame, Direction.LEFT, 9);
@@ -72,7 +72,7 @@ class AdvanceGameUseCaseTest {
 
     @Test
     void onTick_advancesTheGame() {
-        ExpectingGameListener screen = new ExpectingGameListener(GameEvent.ADVANCE);
+        MockGameListener screen = new MockGameListener(GameEvent.ADVANCE);
         Snake snake = new Snake(field, new Food(field));
         AdvanceGameUseCase advanceGame = new AdvanceGameUseCase(snake, new DummyGameClock(), screen);
         advanceGame.onTick();

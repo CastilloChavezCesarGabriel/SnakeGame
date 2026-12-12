@@ -1,7 +1,7 @@
 package domain.integration;
 
-import domain.ExpectingFoodVisitor;
-import domain.ExpectingScoreVisitor;
+import domain.MockFoodVisitor;
+import domain.MockScoreVisitor;
 import domain.Food;
 import domain.PlayArea;
 import domain.Position;
@@ -13,7 +13,7 @@ class FoodTest {
 
     @Test
     void construction_placesTheFoodInsideTheArea() {
-        ExpectingFoodVisitor cell = new ExpectingFoodVisitor(0, 0);
+        MockFoodVisitor cell = new MockFoodVisitor(0, 0);
         Food food = new Food(area);
         food.accept(cell);
         cell.verify();
@@ -23,7 +23,7 @@ class FoodTest {
     void feed_whenTheHeadReachesIt_feedsTheListener() {
         Food food = new Food(area);
         Snake snake = new Snake(area, food);
-        ExpectingScoreVisitor points = new ExpectingScoreVisitor(1);
+        MockScoreVisitor points = new MockScoreVisitor(1);
         food.feed(new Position(0, 0), snake);
         snake.tally(points);
         points.verify();
@@ -33,7 +33,7 @@ class FoodTest {
     void feed_whenTheHeadMissesIt_feedsNobody() {
         Food food = new Food(area);
         Snake snake = new Snake(area, food);
-        ExpectingScoreVisitor points = new ExpectingScoreVisitor(0);
+        MockScoreVisitor points = new MockScoreVisitor(0);
         food.feed(new Position(1, 0), snake);
         snake.tally(points);
         points.verify();

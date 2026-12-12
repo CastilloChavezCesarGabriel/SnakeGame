@@ -7,10 +7,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public final class ExpectingGameListener implements GameListener {
+public final class MockGameListener implements GameListener {
     private final Deque<GameEvent> events;
 
-    public ExpectingGameListener(GameEvent... events) {
+    public MockGameListener(GameEvent... events) {
         this.events = new ArrayDeque<>(List.of(events));
     }
 

@@ -8,10 +8,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public final class ExpectingScoreVisitor implements ScoreVisitor {
+public final class MockScoreVisitor implements ScoreVisitor {
     private final Deque<Integer> scores;
 
-    public ExpectingScoreVisitor(int score) {
+    public MockScoreVisitor(int score) {
         this.scores = new ArrayDeque<>(List.of(score));
     }
 
