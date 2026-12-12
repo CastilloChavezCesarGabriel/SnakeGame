@@ -100,7 +100,7 @@ SnakeGame/
 
 | Pattern            | Usage                                                                                                                                                             |
 |--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Observer**       | Model notifies Controller of game state changes (state changed, game over) through `IGameListener` and `IGameNotifier`.                                           |
+| **Observer**       | Model notifies Controller of game state changes (state changed, game over) through `GameListener` and `IGameNotifier`.                                           |
 | **Visitor**        | Snake, Food and Position expose data through visitor interfaces without exposing state directly. `GameRenderer` visits entities through `IGameVisitor`.           |
 | **Abstract Class** | `Painter` provides shared `Graphics2D` and `cellSize` fields to `SnakePainter`, `FoodPainter` and `BoardPainter`.                                                 |
 | **Strategy**       | `IRenderable` allows entities to choose their visual mode (`visit` or `spotlight`) independently, and new entities can be added without modifying `IGameVisitor`. |
@@ -115,11 +115,11 @@ SnakeGame/
 
 3. On each timer tick, the `SwingTimer` adapter calls `ITimerCallback.onTick()` on the Controller, which calls `Model.update()`. The Model moves the snake, checks for food collision and evaluates game over conditions. If the snake eats food, the food relocates to a random grid position and the score increments internally.
 
-4. After each update, the Model notifies the Controller through `IGameListener.onStateChanged()`. The Controller triggers a repaint, and the Swing adapter creates a `SwingGameCanvas` which delegates rendering to `SnakePainter`, `FoodPainter` and `BoardPainter`. The `GameRenderer` visitor walks the Model entities and passes their positions to the canvas through `PositionVisitor`.
+4. After each update, the Model notifies the Controller through `GameListener.onStateChanged()`. The Controller triggers a repaint, and the Swing adapter creates a `SwingGameCanvas` which delegates rendering to `SnakePainter`, `FoodPainter` and `BoardPainter`. The `GameRenderer` visitor walks the Model entities and passes their positions to the canvas through `PositionVisitor`.
 
 5. Arrow key presses are captured by `SwingKeyListener` and translated into `IGameView` direction calls. The Controller forwards each direction change to the Model which validates and applies it to the Snake.
 
-6. When the snake collides with itself or exits the boundary, the Model notifies the Controller through `IGameListener.onGameOver()`. The Controller stops the timer and the `GameOverDialog` presents a restart or exit choice, translating the user response into `IGameView.onRestartRequested()` or `IGameView.onExitRequested()`.
+6. When the snake collides with itself or exits the boundary, the Model notifies the Controller through `GameListener.onGameOver()`. The Controller stops the timer and the `GameOverDialog` presents a restart or exit choice, translating the user response into `IGameView.onRestartRequested()` or `IGameView.onExitRequested()`.
 
 ## Setting up on Mac
 

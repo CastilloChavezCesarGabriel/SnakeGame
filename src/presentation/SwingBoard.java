@@ -1,0 +1,71 @@
+package presentation;
+
+import application.ShowGameUseCase;
+import domain.GameListener;
+import java.awt.Color;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import javax.swing.JPanel;
+import presentation.design.Ink;
+import presentation.design.Smoothness;
+
+public final class SwingBoard extends JPanel implements GameListener {
+    private static final Color CHECKER = new Color(30, 30, 52);
+    private static final Color BORDER = new Color(55, 55, 85);
+    private final ShowGameUseCase showGame;
+    private final SwingGrid grid;
+    private final SwingGameOverDialog dialog;
+
+    public SwingBoard(ShowGameUseCase showGame, SwingGrid grid, SwingGameOverDialog dialog) {
+        this.showGame = showGame;
+        this.grid = grid;
+        this.dialog = dialog;
+        setFocusable(true);
+    }
+
+    @Override
+    public void onAdvance() {
+        repaint();
+    }
+
+    @Override
+    public void onEnd() {
+        dialog.ask(this);
+        requestFocusInWindow();
+        repaint();
+    }
+
+    @Override
+    protected void paintComponent(Graphics graphics) {
+        super.paintComponent(graphics);
+        Graphics2D surface = (Graphics2D) graphics;
+        Smoothness.HIGH.apply(surface);
+        fill(surface);
+        tile(surface);
+        outline(surface);
+        showGame.execute(new SnakeView(surface, grid), new FoodView(surface, grid), new ScoreView(surface));
+    }
+
+    private void fill(Graphics2D surface) {
+        Ink.DARK.tint(surface);
+        surface.fillRect(0, 0, getWidth(), getHeight());
+    }
+
+    private void tile(Graphics2D surface) {
+        int size = grid.measure(1);
+        surface.setColor(CHECKER);
+        for (int left = 0; left < getWidth(); left += size) {
+            for (int top = 0; top < getHeight(); top += size) {
+                if ((left / size + top / size) % 2 == 0) {
+                    surface.fillRect(left, top, size, size);
+                }
+            }
+        }
+    }
+
+    private void outline(Graphics2D surface) {
+        surface.setColor(BORDER);
+        surface.drawRect(0, 0, getWidth() - 1, getHeight() - 1);
+        surface.drawRect(1, 1, getWidth() - 3, getHeight() - 3);
+    }
+}
