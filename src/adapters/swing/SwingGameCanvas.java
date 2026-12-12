@@ -7,21 +7,23 @@ public final class SwingGameCanvas implements IGameCanvas {
     private final SnakePainter snakePainter;
     private final FoodPainter foodPainter;
     private final BoardPainter boardPainter;
+    private final int cellSize;
 
     public SwingGameCanvas(Graphics2D surface, int cellSize) {
         this.snakePainter = new SnakePainter(surface, cellSize);
         this.foodPainter = new FoodPainter(surface, cellSize);
         this.boardPainter = new BoardPainter(surface, cellSize);
+        this.cellSize = cellSize;
     }
 
     @Override
     public void render(int column, int row) {
-        snakePainter.paint(column, row);
+        snakePainter.paint(column * cellSize, row * cellSize);
     }
 
     @Override
     public void highlight(int column, int row) {
-        foodPainter.paint(column, row);
+        foodPainter.paint(column * cellSize, row * cellSize);
     }
 
     @Override

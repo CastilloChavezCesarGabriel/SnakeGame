@@ -1,37 +1,38 @@
 package model;
 
-import java.util.Random;
-import utilities.IPositionVisitor;
-import utilities.Position;
-import model.visitor.IGameVisitor;
+import java.util.List;
+import model.visitor.FoodVisitor;
+import model.visitor.PositionVisitor;
 
-public final class Food implements IRenderable {
-    private final int radius;
-    private final Bound bound;
-    private final Random random;
+public final class Food {
+    private final PlayArea area;
+    private final List<IFoodListener> listeners;
     private Position position;
 
-    public Food(int radius, Bound bound) {
-        this.radius = radius;
-        this.bound = bound;
-        this.random = new Random();
+    public Food(PlayArea area, List<IFoodListener> listeners) {
+        this.area = area;
+        this.listeners = listeners;
         relocate();
     }
 
-    public boolean isEaten(Position snakeHead) {
-        return position.matches(snakeHead);
+    public void feed(Position head) {
+        if (position.matches(head)) {
+            relocate();
+            for (IFoodListener listener : listeners) {
+                listener.onEat();
+            }
+        }
     }
 
     public void relocate() {
-        this.position = bound.randomize(random, radius);
+        this.position = area.place();
     }
 
-    public void accept(IGameVisitor visitor) {
-        visitor.spotlight(this, radius);
+    public void accept(FoodVisitor visitor) {
+        visitor.visitFood(this);
     }
 
-    @Override
-    public void iterate(IPositionVisitor visitor) {
+    public void iterate(PositionVisitor visitor) {
         position.accept(visitor);
     }
 }

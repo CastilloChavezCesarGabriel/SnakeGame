@@ -115,7 +115,7 @@ SnakeGame/
 
 3. On each timer tick, the `SwingTimer` adapter calls `ITimerCallback.onTick()` on the Controller, which calls `Model.update()`. The Model moves the snake, checks for food collision and evaluates game over conditions. If the snake eats food, the food relocates to a random grid position and the score increments internally.
 
-4. After each update, the Model notifies the Controller through `IGameListener.onStateChanged()`. The Controller triggers a repaint, and the Swing adapter creates a `SwingGameCanvas` which delegates rendering to `SnakePainter`, `FoodPainter` and `BoardPainter`. The `GameRenderer` visitor walks the Model entities and passes their positions to the canvas through `IPositionVisitor`.
+4. After each update, the Model notifies the Controller through `IGameListener.onStateChanged()`. The Controller triggers a repaint, and the Swing adapter creates a `SwingGameCanvas` which delegates rendering to `SnakePainter`, `FoodPainter` and `BoardPainter`. The `GameRenderer` visitor walks the Model entities and passes their positions to the canvas through `PositionVisitor`.
 
 5. Arrow key presses are captured by `SwingKeyListener` and translated into `IGameView` direction calls. The Controller forwards each direction change to the Model which validates and applies it to the Snake.
 

@@ -1,4 +1,6 @@
-package utilities;
+package model;
+
+import model.visitor.PositionVisitor;
 
 public final class Position {
     private final int column;
@@ -21,7 +23,7 @@ public final class Position {
         return column >= 0 && row >= 0 && column < width && row < height;
     }
 
-    public void accept(IPositionVisitor visitor) {
-        visitor.visit(column, row);
+    public void accept(PositionVisitor visitor) {
+        visitor.visitPosition(column, row);
     }
 }

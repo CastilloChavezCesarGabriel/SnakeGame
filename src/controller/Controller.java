@@ -1,7 +1,7 @@
 package controller;
 
 import model.Direction;
-import model.Model;
+import model.SnakeGame;
 import view.IViewImplementation;
 import view.IGameView;
 import view.IGameCanvas;
@@ -12,11 +12,11 @@ import observer.IGameListener;
 
 public final class Controller implements IGameListener, IGameView, IRenderCallback, ITimerCallback {
     private static final int TICK_DELAY = 100;
-    private final Model model;
+    private final SnakeGame model;
     private final IViewImplementation view;
     private IGameTimer timer;
 
-    public Controller(Model model, IViewImplementation view) {
+    public Controller(SnakeGame model, IViewImplementation view) {
         this.model = model;
         this.view = view;
         this.model.register(this);
@@ -89,6 +89,8 @@ public final class Controller implements IGameListener, IGameView, IRenderCallba
 
     @Override
     public void delegate(IGameCanvas canvas) {
-        model.accept(new GameRenderer(canvas));
+        model.inspect(new SnakeRenderer(canvas));
+        model.survey(new FoodRenderer(canvas));
+        model.tally(new ScoreRenderer(canvas));
     }
 }
