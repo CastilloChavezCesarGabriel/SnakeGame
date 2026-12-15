@@ -216,7 +216,7 @@ SnakeGame/
 
 - The unit and integration tests check the domain and the use cases without the user interface. 
 - The test doubles keep their expected calls in order, check each call as it arrives, and fail if one is missing at the end. 
-- A one-cell field places the food on a known cell, so the tests can feed the snake without depending on chance.
+- The snake tests always use a one-cell field to place food on a cell (0, 0) instead of a random one.
 
 ### Acceptance scenarios
 
