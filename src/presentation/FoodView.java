@@ -1,12 +1,10 @@
 package presentation;
 
-import domain.Food;
-import domain.visitor.FoodVisitor;
-import domain.visitor.PositionVisitor;
+import domain.PositionBuilder;
 import java.awt.Color;
 import java.awt.Graphics2D;
 
-public final class FoodView implements FoodVisitor, PositionVisitor {
+public final class FoodView implements PositionBuilder {
     private static final Color CORE = new Color(248, 113, 113);
     private static final Color GLOW = new Color(248, 113, 113, 40);
     private static final Color SHINE = new Color(255, 200, 200);
@@ -20,12 +18,7 @@ public final class FoodView implements FoodVisitor, PositionVisitor {
     }
 
     @Override
-    public void visitFood(Food food) {
-        food.iterate(this);
-    }
-
-    @Override
-    public void visitPosition(int column, int row) {
+    public void addPosition(int column, int row) {
         int left = grid.measure(column);
         int top = grid.measure(row);
         int size = grid.measure(1);

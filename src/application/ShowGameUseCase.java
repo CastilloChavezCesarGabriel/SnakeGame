@@ -2,9 +2,8 @@ package application;
 
 import domain.Food;
 import domain.Snake;
-import domain.visitor.FoodVisitor;
-import domain.visitor.ScoreVisitor;
-import domain.visitor.SnakeVisitor;
+import domain.PositionBuilder;
+import domain.ScoreBuilder;
 
 public final class ShowGameUseCase {
     private final Snake snake;
@@ -15,9 +14,9 @@ public final class ShowGameUseCase {
         this.food = food;
     }
 
-    public void execute(SnakeVisitor snakeVisitor, FoodVisitor foodVisitor, ScoreVisitor scoreVisitor) {
-        snake.accept(snakeVisitor);
-        food.accept(foodVisitor);
-        snake.tally(scoreVisitor);
+    public void execute(PositionBuilder snakeCell, PositionBuilder foodCell, ScoreBuilder score) {
+        snake.exportSegment(snakeCell);
+        food.export(foodCell);
+        snake.exportScore(score);
     }
 }

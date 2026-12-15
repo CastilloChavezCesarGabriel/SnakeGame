@@ -1,7 +1,5 @@
 package domain;
 
-import domain.visitor.ScoreVisitor;
-
 public final class Score {
     private int points;
 
@@ -17,7 +15,7 @@ public final class Score {
         points = 0;
     }
 
-    public void accept(ScoreVisitor visitor) {
-        visitor.visitScore(points);
+    public void export(ScoreBuilder builder) {
+        builder.addScore(points);
     }
 }

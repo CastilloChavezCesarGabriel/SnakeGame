@@ -1,6 +1,6 @@
 package domain.unit;
 
-import domain.MockScoreVisitor;
+import domain.MockScoreBuilder;
 import domain.Score;
 import org.junit.jupiter.api.Test;
 
@@ -8,19 +8,19 @@ class ScoreTest {
     @Test
     void increment_addsAPoint() {
         Score score = new Score();
-        MockScoreVisitor points = new MockScoreVisitor(1);
+        MockScoreBuilder points = new MockScoreBuilder(1);
         score.increment();
-        score.accept(points);
+        score.export(points);
         points.verify();
     }
 
     @Test
     void reset_startsTheCountOver() {
         Score score = new Score();
-        MockScoreVisitor points = new MockScoreVisitor(0);
+        MockScoreBuilder points = new MockScoreBuilder(0);
         score.increment();
         score.reset();
-        score.accept(points);
+        score.export(points);
         points.verify();
     }
 }

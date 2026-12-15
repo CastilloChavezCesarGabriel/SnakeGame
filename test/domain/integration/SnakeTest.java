@@ -2,8 +2,8 @@ package domain.integration;
 
 import domain.Direction;
 import domain.MockGameListener;
-import domain.MockScoreVisitor;
-import domain.MockSnakeVisitor;
+import domain.MockPositionBuilder;
+import domain.MockScoreBuilder;
 import domain.Food;
 import domain.GameEvent;
 import domain.PlayArea;
@@ -15,42 +15,42 @@ class SnakeTest {
 
     @Test
     void construction_laysTheSnakeAlongTheStartingRow() {
-        MockSnakeVisitor cells = new MockSnakeVisitor(
+        MockPositionBuilder cells = new MockPositionBuilder(
             new int[]{8, 5}, new int[]{7, 5}, new int[]{6, 5}, new int[]{5, 5});
         Snake snake = createSnake(area);
-        snake.accept(cells);
+        snake.exportSegment(cells);
         cells.verify();
     }
 
     @Test
     void move_advancesTheHeadAndDropsTheTail() {
         Snake snake = createSnake(area);
-        MockSnakeVisitor cells = new MockSnakeVisitor(
+        MockPositionBuilder cells = new MockPositionBuilder(
             new int[]{9, 5}, new int[]{8, 5}, new int[]{7, 5}, new int[]{6, 5});
         snake.move();
-        snake.accept(cells);
+        snake.exportSegment(cells);
         cells.verify();
     }
 
     @Test
     void change_whenTheRequestIsPerpendicular_turnsOnTheNextMove() {
         Snake snake = createSnake(area);
-        MockSnakeVisitor cells = new MockSnakeVisitor(
+        MockPositionBuilder cells = new MockPositionBuilder(
             new int[]{8, 6}, new int[]{8, 5}, new int[]{7, 5}, new int[]{6, 5});
         snake.change(Direction.DOWN);
         snake.move();
-        snake.accept(cells);
+        snake.exportSegment(cells);
         cells.verify();
     }
 
     @Test
     void change_whenTheRequestIsOpposite_keepsTheHeading() {
         Snake snake = createSnake(area);
-        MockSnakeVisitor cells = new MockSnakeVisitor(
+        MockPositionBuilder cells = new MockPositionBuilder(
             new int[]{9, 5}, new int[]{8, 5}, new int[]{7, 5}, new int[]{6, 5});
         snake.change(Direction.LEFT);
         snake.move();
-        snake.accept(cells);
+        snake.exportSegment(cells);
         cells.verify();
     }
 
@@ -68,67 +68,67 @@ class SnakeTest {
     @Test
     void onEat_growsTheSnakeOnTheNextMove() {
         Snake snake = createSnake(area);
-        MockSnakeVisitor cells = new MockSnakeVisitor(
+        MockPositionBuilder cells = new MockPositionBuilder(
             new int[]{9, 5}, new int[]{8, 5}, new int[]{7, 5}, new int[]{6, 5}, new int[]{5, 5});
         snake.onEat();
         snake.move();
-        snake.accept(cells);
+        snake.exportSegment(cells);
         cells.verify();
     }
 
     @Test
     void onEat_scoresAPoint() {
         Snake snake = createSnake(area);
-        MockScoreVisitor points = new MockScoreVisitor(1);
+        MockScoreBuilder points = new MockScoreBuilder(1);
         snake.onEat();
-        snake.tally(points);
+        snake.exportScore(points);
         points.verify();
     }
 
     @Test
     void move_afterGrowing_keepsTheNewLength() {
         Snake snake = createSnake(area);
-        MockSnakeVisitor cells = new MockSnakeVisitor(
+        MockPositionBuilder cells = new MockPositionBuilder(
             new int[]{10, 5}, new int[]{9, 5}, new int[]{8, 5}, new int[]{7, 5}, new int[]{6, 5});
         snake.onEat();
         snake.move();
         snake.move();
-        snake.accept(cells);
+        snake.exportSegment(cells);
         cells.verify();
     }
 
     @Test
     void spawn_restoresTheStartingBodyAndHeading() {
         Snake snake = createSnake(area);
-        MockSnakeVisitor cells = new MockSnakeVisitor(
+        MockPositionBuilder cells = new MockPositionBuilder(
             new int[]{9, 5}, new int[]{8, 5}, new int[]{7, 5}, new int[]{6, 5});
         snake.onEat();
         snake.change(Direction.UP);
         snake.move();
         snake.spawn();
         snake.move();
-        snake.accept(cells);
+        snake.exportSegment(cells);
         cells.verify();
     }
 
     @Test
     void spawn_clearsTheScore() {
         Snake snake = createSnake(area);
-        MockScoreVisitor points = new MockScoreVisitor(0);
+        MockScoreBuilder points = new MockScoreBuilder(0);
         snake.onEat();
         snake.spawn();
-        snake.tally(points);
+        snake.exportScore(points);
         points.verify();
     }
 
     @Test
     void bite_whenTheHeadReachesTheFood_feedsTheSnake() {
         Snake snake = createSnake(new PlayArea(1, 1));
-        MockScoreVisitor points = new MockScoreVisitor(1);
+        MockScoreBuilder points = new MockScoreBuilder(1);
         steer(snake, Direction.UP, 5);
         steer(snake, Direction.LEFT, 8);
         snake.bite();
-        snake.tally(points);
+        snake.exportScore(points);
         points.verify();
     }
 

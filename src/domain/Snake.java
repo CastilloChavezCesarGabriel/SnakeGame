@@ -2,9 +2,6 @@ package domain;
 
 import java.util.LinkedList;
 import java.util.List;
-import domain.visitor.PositionVisitor;
-import domain.visitor.ScoreVisitor;
-import domain.visitor.SnakeVisitor;
 
 public final class Snake implements FoodListener {
     private final LinkedList<Position> segments;
@@ -12,6 +9,9 @@ public final class Snake implements FoodListener {
     private final Food food;
     private final Score score;
     private Direction direction;
+    private static final int LENGTH = 4;
+    private static final int TAIL_COLUMN = 5;
+    private static final int TAIL_ROW = 5;
 
     public Snake(PlayArea area, Food food) {
         this.segments = new LinkedList<>();
@@ -28,17 +28,27 @@ public final class Snake implements FoodListener {
         score.increment();
     }
 
+    public void exportSegment(PositionBuilder builder) {
+        for (Position segment : segments) {
+            segment.export(builder);
+        }
+    }
+
+    public void exportScore(ScoreBuilder builder) {
+        score.export(builder);
+    }
+
     public void spawn() {
         segments.clear();
-        int length = 4;
-        int startColumn = 5;
-        int startRow = 5;
+        direction = Direction.RIGHT;
+        Position segment = new Position(TAIL_COLUMN, TAIL_ROW);
+        segments.addFirst(segment);
 
-        for (int index = length - 1; index >= 0; index--) {
-            segments.addLast(new Position(startColumn + index, startRow));
+        for (int length = 1; length < LENGTH; length++) {
+            segment = direction.translate(segment);
+            segments.addFirst(segment);
         }
 
-        direction = Direction.RIGHT;
         score.reset();
     }
 
@@ -49,12 +59,12 @@ public final class Snake implements FoodListener {
         segments.removeLast();
     }
 
-    public void change(Direction requested) {
+    public void change(Direction direction) {
         Position head = segments.getFirst();
         Position neck = segments.get(1);
-        Position destination = requested.translate(head);
+        Position destination = direction.translate(head);
         if (!destination.matches(neck)) {
-            direction = requested;
+            this.direction = direction;
         }
     }
 
@@ -71,20 +81,6 @@ public final class Snake implements FoodListener {
         }
     }
 
-    public void accept(SnakeVisitor visitor) {
-        visitor.visitSnake(this);
-    }
-
-    public void iterate(PositionVisitor visitor) {
-        for (Position segment : segments) {
-            segment.accept(visitor);
-        }
-    }
-
-    public void tally(ScoreVisitor visitor) {
-        score.accept(visitor);
-    }
-
     private boolean hasCollided() {
         Position head = segments.getFirst();
         int length = segments.size();
@@ -94,6 +90,7 @@ public final class Snake implements FoodListener {
                 return true;
             }
         }
+
         return false;
     }
 

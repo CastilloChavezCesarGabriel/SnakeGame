@@ -1,6 +1,6 @@
 package domain.unit;
 
-import domain.MockPositionVisitor;
+import domain.MockPositionBuilder;
 import domain.PlayArea;
 import domain.Position;
 import org.junit.jupiter.api.Test;
@@ -24,10 +24,10 @@ class PlayAreaTest {
 
     @Test
     void pick_inAOneCellArea_returnsThatCell() {
-        MockPositionVisitor cell = new MockPositionVisitor(new int[]{0, 0});
+        MockPositionBuilder cell = new MockPositionBuilder(new int[]{0, 0});
         PlayArea single = new PlayArea(1, 1);
         Position picked = single.pick();
-        picked.accept(cell);
+        picked.export(cell);
         cell.verify();
     }
 }

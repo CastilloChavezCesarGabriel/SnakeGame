@@ -2,7 +2,7 @@ package application.integration;
 
 import application.TurnRightUseCase;
 import domain.Direction;
-import domain.MockSnakeVisitor;
+import domain.MockPositionBuilder;
 import domain.Food;
 import domain.PlayArea;
 import domain.Snake;
@@ -13,14 +13,14 @@ class TurnRightUseCaseTest {
     void execute_turnsTheSnakeRight() {
         PlayArea area = new PlayArea(1, 1);
         Snake snake = new Snake(area, new Food(area));
-        MockSnakeVisitor cells = new MockSnakeVisitor(
+        MockPositionBuilder cells = new MockPositionBuilder(
             new int[]{9, 4}, new int[]{8, 4}, new int[]{8, 5}, new int[]{7, 5});
         snake.change(Direction.UP);
         snake.move();
         TurnRightUseCase turnRight = new TurnRightUseCase(snake);
         turnRight.execute();
         snake.move();
-        snake.accept(cells);
+        snake.exportSegment(cells);
         cells.verify();
     }
 }

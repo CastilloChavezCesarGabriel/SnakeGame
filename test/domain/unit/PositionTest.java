@@ -1,6 +1,6 @@
 package domain.unit;
 
-import domain.MockPositionVisitor;
+import domain.MockPositionBuilder;
 import domain.Position;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -13,10 +13,10 @@ class PositionTest {
 
     @Test
     void translate_shiftsTheCellByTheOffset() {
-        MockPositionVisitor shifted = new MockPositionVisitor(new int[]{3, 2});
+        MockPositionBuilder shifted = new MockPositionBuilder(new int[]{3, 2});
         Position origin = new Position(2, 3);
         Position destination = origin.translate(1, -1);
-        destination.accept(shifted);
+        destination.export(shifted);
         shifted.verify();
     }
 

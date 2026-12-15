@@ -4,8 +4,8 @@ import application.ClockEvent;
 import application.DummyGameClock;
 import application.MockGameClock;
 import application.RestartGameUseCase;
-import domain.MockScoreVisitor;
-import domain.MockSnakeVisitor;
+import domain.MockPositionBuilder;
+import domain.MockScoreBuilder;
 import domain.Food;
 import domain.PlayArea;
 import domain.Snake;
@@ -26,23 +26,23 @@ class RestartGameUseCaseTest {
     @Test
     void execute_respawnsTheSnake() {
         Snake snake = new Snake(area, food);
-        MockSnakeVisitor cells = new MockSnakeVisitor(
+        MockPositionBuilder cells = new MockPositionBuilder(
             new int[]{8, 5}, new int[]{7, 5}, new int[]{6, 5}, new int[]{5, 5});
         RestartGameUseCase restartGame = new RestartGameUseCase(snake, food, new DummyGameClock());
         snake.move();
         restartGame.execute();
-        snake.accept(cells);
+        snake.exportSegment(cells);
         cells.verify();
     }
 
     @Test
     void execute_clearsTheScore() {
         Snake snake = new Snake(area, food);
-        MockScoreVisitor points = new MockScoreVisitor(0);
+        MockScoreBuilder points = new MockScoreBuilder(0);
         RestartGameUseCase restartGame = new RestartGameUseCase(snake, food, new DummyGameClock());
         snake.onEat();
         restartGame.execute();
-        snake.tally(points);
+        snake.exportScore(points);
         points.verify();
     }
 }

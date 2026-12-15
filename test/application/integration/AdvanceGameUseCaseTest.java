@@ -7,8 +7,8 @@ import application.MockGameClock;
 import domain.Direction;
 import domain.DummyGameListener;
 import domain.MockGameListener;
-import domain.MockScoreVisitor;
-import domain.MockSnakeVisitor;
+import domain.MockPositionBuilder;
+import domain.MockScoreBuilder;
 import domain.Food;
 import domain.GameEvent;
 import domain.PlayArea;
@@ -51,10 +51,10 @@ class AdvanceGameUseCaseTest {
     void execute_whenTheHeadReachesTheFood_scoresAPoint() {
         Snake snake = new Snake(cell, new Food(cell));
         AdvanceGameUseCase advanceGame = new AdvanceGameUseCase(snake, new DummyGameClock(), new DummyGameListener());
-        MockScoreVisitor points = new MockScoreVisitor(1);
+        MockScoreBuilder points = new MockScoreBuilder(1);
         steer(snake, advanceGame, Direction.UP, 5);
         steer(snake, advanceGame, Direction.LEFT, 8);
-        snake.tally(points);
+        snake.exportScore(points);
         points.verify();
     }
 
@@ -62,11 +62,11 @@ class AdvanceGameUseCaseTest {
     void execute_afterEating_growsTheSnake() {
         Snake snake = new Snake(cell, new Food(cell));
         AdvanceGameUseCase advanceGame = new AdvanceGameUseCase(snake, new DummyGameClock(), new DummyGameListener());
-        MockSnakeVisitor cells = new MockSnakeVisitor(
+        MockPositionBuilder cells = new MockPositionBuilder(
             new int[]{-1, 0}, new int[]{0, 0}, new int[]{1, 0}, new int[]{2, 0}, new int[]{3, 0});
         steer(snake, advanceGame, Direction.UP, 5);
         steer(snake, advanceGame, Direction.LEFT, 9);
-        snake.accept(cells);
+        snake.exportSegment(cells);
         cells.verify();
     }
 

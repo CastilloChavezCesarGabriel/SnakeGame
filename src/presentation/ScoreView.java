@@ -1,11 +1,11 @@
 package presentation;
 
-import domain.visitor.ScoreVisitor;
+import domain.ScoreBuilder;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import presentation.design.Typeface;
 
-public final class ScoreView implements ScoreVisitor {
+public final class ScoreView implements ScoreBuilder {
     private static final Color LABEL = new Color(226, 232, 240);
     private static final int FONT_SIZE = 14;
     private static final int LEFT = 12;
@@ -17,9 +17,9 @@ public final class ScoreView implements ScoreVisitor {
     }
 
     @Override
-    public void visitScore(int score) {
+    public void addScore(int points) {
         surface.setColor(LABEL);
         Typeface.BOLD.apply(surface, FONT_SIZE);
-        surface.drawString("SCORE  " + score, LEFT, BASELINE);
+        surface.drawString("SCORE  " + points, LEFT, BASELINE);
     }
 }

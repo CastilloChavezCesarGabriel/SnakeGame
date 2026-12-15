@@ -1,7 +1,5 @@
 package domain;
 
-import domain.visitor.PositionVisitor;
-
 public final class Position {
     private final int column;
     private final int row;
@@ -23,7 +21,7 @@ public final class Position {
         return column >= 0 && row >= 0 && column < columns && row < rows;
     }
 
-    public void accept(PositionVisitor visitor) {
-        visitor.visitPosition(column, row);
+    public void export(PositionBuilder builder) {
+        builder.addPosition(column, row);
     }
 }

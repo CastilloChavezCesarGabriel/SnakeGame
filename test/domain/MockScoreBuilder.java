@@ -3,25 +3,25 @@ package domain;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.List;
-import domain.visitor.ScoreVisitor;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public final class MockScoreVisitor implements ScoreVisitor {
+public final class MockScoreBuilder implements ScoreBuilder {
     private final Deque<Integer> scores;
 
-    public MockScoreVisitor(int score) {
+    public MockScoreBuilder(int score) {
         this.scores = new ArrayDeque<>(List.of(score));
     }
 
     @Override
-    public void visitScore(int score) {
-        assertFalse(scores.isEmpty(), "An unexpected score was visited");
-        assertEquals(scores.removeFirst(), score);
+    public void addScore(int points) {
+        assertFalse(scores.isEmpty(), "An unexpected score was added");
+        assertEquals(scores.removeFirst(), points);
     }
 
     public void verify() {
-        assertTrue(scores.isEmpty(), "The expected score was never visited");
+        assertTrue(scores.isEmpty(), "The expected score was never added");
     }
 }

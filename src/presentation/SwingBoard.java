@@ -43,7 +43,10 @@ public final class SwingBoard extends JPanel implements GameListener {
         fill(surface);
         tile(surface);
         outline(surface);
-        showGame.execute(new SnakeView(surface, grid), new FoodView(surface, grid), new ScoreView(surface));
+        SnakeView snakeView = new SnakeView(surface, grid);
+        FoodView foodView = new FoodView(surface, grid);
+        ScoreView scoreView = new ScoreView(surface);
+        showGame.execute(snakeView, foodView, scoreView);
     }
 
     private void fill(Graphics2D surface) {

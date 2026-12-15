@@ -1,8 +1,5 @@
 package domain;
 
-import domain.visitor.FoodVisitor;
-import domain.visitor.PositionVisitor;
-
 public final class Food {
     private final PlayArea area;
     private Position position;
@@ -23,11 +20,7 @@ public final class Food {
         position = area.pick();
     }
 
-    public void accept(FoodVisitor visitor) {
-        visitor.visitFood(this);
-    }
-
-    public void iterate(PositionVisitor visitor) {
-        position.accept(visitor);
+    public void export(PositionBuilder builder) {
+        position.export(builder);
     }
 }

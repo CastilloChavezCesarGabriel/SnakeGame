@@ -82,7 +82,7 @@ The application has no external dependencies beyond the JDK.
 - **Domain**: Holds the business rules of the game. The snake moves, turns, grows and crashes, the food lies on a cell of the field and feeds the snake that reaches it, and the score counts the meals every time the snake eats food.
 - **Application**: Runs one use case per operation a player can trigger: start, restart, turn in each direction, show the game, and advance it on each tick. It also defines the clock it needs as a contract.
 - **Infrastructure**: Ticks the game with a Swing timer behind the application's clock contract.
-- **Presentation**: Draws the title screen, the board and the game-over dialog, and turns the player's clicks and arrow keys into use case calls.
+- **Presentation**: Draws the title screen, the board and the game-over dialogue, and turns the player's clicks and arrow keys into use case calls.
 - **Core**: Creates every layer instance and wires them together when the application starts.
 
 ## Clean Architecture Structure
@@ -95,7 +95,7 @@ SnakeGame/
 │   │   ├── ClockListener.java                         # Listener the clock tells on each tick
 │   │   ├── GameClock.java                             # Contract for the clock that starts and stops the ticks
 │   │   ├── RestartGameUseCase.java                    # Respawns the snake, relocates the food and starts the clock again
-│   │   ├── ShowGameUseCase.java                       # Hands the snake, the food and the score to their visitors
+│   │   ├── ShowGameUseCase.java                       # Exports the snake, the food and the score to their builders
 │   │   ├── StartGameUseCase.java                      # Starts the clock
 │   │   ├── TurnDownUseCase.java                       # Turns the snake down
 │   │   ├── TurnLeftUseCase.java                       # Turns the snake left
@@ -104,21 +104,18 @@ SnakeGame/
 │   ├── core/
 │   │   ├── App.java                                   # Holds the game's settings and assembles every layer on the event dispatch thread
 │   │   ├── ArrowKey.java                              # Creates the four arrow keys, each with its turn use case
-│   │   ├── GameScreen.java                            # Creates the window, the board with its game-over dialog, and the title screen
+│   │   ├── GameScreen.java                            # Creates the window, the board with its game-over dialogue, and the title screen
 │   │   └── Gameplay.java                              # Builds the field, the food, the snake and the clock, and creates the game use cases
 │   ├── domain/
-│   │   ├── visitor/
-│   │   │   ├── FoodVisitor.java                       # Visitor contract for reading the food
-│   │   │   ├── PositionVisitor.java                   # Visitor contract for reading a cell's column and row
-│   │   │   ├── ScoreVisitor.java                      # Visitor contract for reading the points
-│   │   │   └── SnakeVisitor.java                      # Visitor contract for reading the snake
-│   │   ├── Direction.java                             # Heading that moves a cell one step
+│   │   ├── Direction.java                             # Moves a cell one step
 │   │   ├── Food.java                                  # Lies on a cell of the field, feeds the snake when the head reaches it and relocates it randomly
 │   │   ├── FoodListener.java                          # Hears each meal
 │   │   ├── GameListener.java                          # Hears whether a step advanced or ended the game
 │   │   ├── PlayArea.java                              # Tells whether a cell lies inside the field and picks a random one
-│   │   ├── Position.java                              # Cell on the field that moves by an offset and compares itself with another
+│   │   ├── Position.java                              # Moves by an offset in the field and compares itself with another
+│   │   ├── PositionBuilder.java                       # Receives a cell's column and row
 │   │   ├── Score.java                                 # Counts the meals the snake eats
+│   │   ├── ScoreBuilder.java                          # Receives the user points
 │   │   └── Snake.java                                 # Moves, turns, grows when it eats and reports whether it crashed
 │   ├── infrastructure/
 │   │   └── SwingClock.java                            # Ticks the game with a Swing timer
@@ -130,7 +127,7 @@ SnakeGame/
 │       ├── FoodView.java                              # Draws the food with its glow and shine
 │       ├── ScoreView.java                             # Writes the score in the top-left corner
 │       ├── SnakeView.java                             # Draws each segment of the snake as a rounded cell
-│       ├── SwingBoard.java                            # Draws the field and the game, repaints after each step and opens the dialog at the end
+│       ├── SwingBoard.java                            # Draws the field and the game, repaints after each step and opens the dialogue at the end
 │       ├── SwingDownArrowKey.java                     # Turns the snake down when the player presses the down arrow
 │       ├── SwingGameOverDialog.java                   # Asks whether to try again, then restarts the game or closes the program
 │       ├── SwingGrid.java                             # Converts cells to pixels
@@ -145,7 +142,7 @@ SnakeGame/
     │   ├── integration/
     │   │   ├── AdvanceGameUseCaseTest.java            # Checks how each tick either advances or ends the game
     │   │   ├── RestartGameUseCaseTest.java            # Checks that restarting the game begins a new one
-    │   │   ├── ShowGameUseCaseTest.java               # Checks that each visitor receives its part of the game
+    │   │   ├── ShowGameUseCaseTest.java               # Checks that each builder receives its part of the game
     │   │   ├── StartGameUseCaseTest.java              # Checks that starting the game starts the clock
     │   │   ├── TurnDownUseCaseTest.java               # Checks that the snake turns down
     │   │   ├── TurnLeftUseCaseTest.java               # Checks that the snake turns left
@@ -165,33 +162,29 @@ SnakeGame/
         │   └── ScoreTest.java                         # Checks that the score counts meals and starts over
         ├── DummyGameListener.java                     # Double for tests that don't check game events
         ├── GameEvent.java                             # Game events the mock listener waits for
-        ├── MockFoodVisitor.java                       # Checks the cell where the food lies
         ├── MockGameListener.java                      # Checks the game events a step reports, in order
-        ├── MockPositionVisitor.java                   # Checks the cells are visited, in order
-        ├── MockScoreVisitor.java                      # Checks the points the score reports
-        └── MockSnakeVisitor.java                      # Checks the cells of the snake from head to tail
+        ├── MockPositionBuilder.java                   # Checks the cells are added, in order
+        └── MockScoreBuilder.java                      # Checks the points the score reports
 ```
 
 ## Design Patterns
 
 | Pattern     | Usage                                                                                                                                                                                                         |
 |-------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Visitor** | `Snake`, `Food` and `Score` hand their cells and points to `SnakeVisitor`, `FoodVisitor` and `ScoreVisitor`. `SnakeView`, `FoodView` and `ScoreView` draw them, and no domain class exposes its fields through getters. |
+| **Builder** | `Snake`, `Food`, `Position`, and `Score` pass their cell and point data to `PositionBuilder` and `ScoreBuilder` to render the game without exposing domain fields through accessors (getters) in the views (`SnakeView`, `FoodView`, and `ScoreView`). |
 | **Adapter** | `SwingClock` adapts Swing's `Timer` to the application's `GameClock` contract, so the use cases start and stop the game without importing Swing.                                                               |
 
 ## Program Flow
 
-1. When the application starts, `App` assembles every layer on the event dispatch thread. `Gameplay` creates a 30×20 field, the food on a random cell, the snake and the clock, and binds the clock's ticks to the advance use case. The window then opens on the title screen.
+1. When the application starts, `App` assembles every layer on the event dispatch thread to open the window on the title screen. `Gameplay` creates a 30×20 field, the food on a random cell, the snake and the clock, and binds the clock's ticks to the advance use case.
 
-2. The player clicks **Start**, the window switches to the board, and the clock starts ticking every 100 milliseconds.
+2. Then, players can click on the **Start** button to switch the main window to the board and start the clock every 100 milliseconds.
 
-3. The snake moves one cell and bites on each tick. If its head reaches the food, the food moves to a random cell and tells the snake, which grows by one segment and scores a point.
+3. The snake will spawn, move one cell and bite on each tick, and players will be able to turn the snake in any direction. If its head reaches the food, the food moves to a random cell and tells the snake to grow by one segment and score a point.
 
-4. The snake then reports the step. If its head hit its own body or left the field, the use case stops the clock and the board opens the game-over dialog. Otherwise, the board repaints the checkerboard, then the snake, the food and the score through their visitors.
+4. After each tick, the snake reports whether the game goes on. If its head hits its own body or leaves the field, the advance use case stops the clock and the board opens the game-over dialogue. Otherwise, the board repaints the checkerboard and draws the snake, the food and the score through their builders.
 
-5. Each arrow key turns the snake through its own use case. The snake refuses a turn that would take its head onto its neck, so two quick presses between steps can never reverse it.
-
-6. In the game-over dialogue, **Yes** respawns the snake, moves the food, clears the score and starts the clock again, while **No** closes the program.
+5. If players answer **Yes** in the game-over dialogue, the restart use case respawns the snake, moves the food, clears the score and starts the clock again. If they answer **No**, the program closes.
 
 ## Libraries Used
 
@@ -221,21 +214,21 @@ SnakeGame/
 
 ## Quality Assurance
 
-- The unit and integration tests check the domain and the use cases without the interface. 
+- The unit and integration tests check the domain and the use cases without the user interface. 
 - The test doubles keep their expected calls in order, check each call as it arrives, and fail if one is missing at the end. 
 - A one-cell field places the food on a known cell, so the tests can feed the snake without depending on chance.
 
 ### Acceptance scenarios
 
-The acceptance scenarios drive the interface the way a player does and check only what appears on screen:
+The acceptance scenarios drive the user interface the way a player does and ensure everything works correctly:
 
-1. **Starting a game:** the application opens on the title screen, and clicking Start shows the board with the snake, the food and a score of zero.
+1. **Starting a game:** the application opens on the title screen, and clicking on the `Start` button shows the board with the snake, the food and a score of zero.
 2. **Turning:** each arrow key turns the snake, and the opposite arrow does nothing.
 3. **Quick turns:** pressing two arrows between steps never makes the snake crash into its neck.
 4. **Eating:** reaching the food adds one segment and one point, and the food appears on a new random cell.
-5. **Crashing:** hitting the snake's own body or leaving the field opens the game-over dialog.
-6. **Restarting:** answering Yes starts a new game with the starting snake and a score of zero.
-7. **Exiting:** answering No closes the program.
+5. **Crashing:** hitting the snake's own body or leaving the field opens the game-over dialogue.
+6. **Restarting:** answering **Yes** starts a new game, respawns the snake and resets the score to zero.
+7. **Exiting:** answering **No** closes the program.
 
 ## License
 
