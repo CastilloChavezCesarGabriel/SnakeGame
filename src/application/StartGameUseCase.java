@@ -1,13 +1,22 @@
 package application;
 
+import domain.Food;
+import domain.Snake;
+
 public final class StartGameUseCase {
+    private final Snake snake;
+    private final Food food;
     private final GameClock clock;
 
-    public StartGameUseCase(GameClock clock) {
+    public StartGameUseCase(Snake snake, Food food, GameClock clock) {
+        this.snake = snake;
+        this.food = food;
         this.clock = clock;
     }
 
     public void execute() {
+        snake.spawn();
+        food.relocate();
         clock.start();
     }
 }

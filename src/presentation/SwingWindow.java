@@ -1,31 +1,50 @@
 package presentation;
 
+import java.awt.CardLayout;
+import java.awt.Component;
 import java.awt.Dimension;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 public final class SwingWindow {
     private final JFrame frame;
-    private final Dimension size;
+    private final CardLayout cards;
+    private final JPanel screens;
+    private final SwingOverlay overlay;
 
-    public SwingWindow(String title, Dimension size) {
+    public SwingWindow(String title, Dimension size, SwingOverlay overlay) {
         this.frame = new JFrame(title);
-        this.size = size;
+        this.cards = new CardLayout();
+        this.screens = new JPanel(cards);
+        this.overlay = overlay;
+        screens.setPreferredSize(size);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setResizable(false);
+        frame.setContentPane(screens);
+        frame.setGlassPane(overlay);
     }
 
-    public void open(JPanel screen) {
-        screen.setPreferredSize(size);
-        frame.setContentPane(screen);
+    public void open(SwingTitleScreen titleScreen) {
+        screens.add(titleScreen);
         frame.pack();
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
     }
 
-    public void show(JPanel screen) {
-        frame.setContentPane(screen);
-        frame.revalidate();
+    public void show(Component screen) {
+        screens.add(screen);
+        cards.last(screens);
+        screens.revalidate();
         screen.requestFocusInWindow();
+        overlay.fade();
+    }
+
+    public void goBack() {
+        int top = screens.getComponentCount() - 1;
+        screens.remove(top);
+        cards.last(screens);
+        screens.revalidate();
+        screens.repaint();
+        overlay.fade();
     }
 }

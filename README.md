@@ -9,7 +9,8 @@ This Java desktop application recreates the famous Snake Game to allow players s
 - Food that appears on a random cell and moves to another one after each meal.
 - One extra segment and one point for every meal.
 - Game over message when the snake hits its own body or leaves the field.
-- Game-over dialogue for starting again or closing the program.
+- Game-over dialogue for trying again or going back to the title screen.
+- Enter key for pausing the game.
 - Dark 30×20 checkerboard field with rounded segments, glowing food and smooth edges.
 
 ## Dependencies
@@ -80,9 +81,9 @@ The application has no external dependencies beyond the JDK.
 ## Layer Responsibilities
 
 - **Domain**: Holds the business rules of the game. The snake moves, turns, grows and crashes, the food lies on a cell of the field and feeds the snake that reaches it, and the score counts the meals every time the snake eats food.
-- **Application**: Runs one use case per operation a player can trigger: start, restart, turn in each direction, show the game, and advance it on each tick. It also defines the clock it needs as a contract.
+- **Application**: Runs one use case per operation a player can trigger: start a new game, pause it, resume it, turn in each direction, show the game, and advance it on each tick. It also defines the clock it needs as a contract.
 - **Infrastructure**: Ticks the game with a Swing timer behind the application's clock contract.
-- **Presentation**: Draws the title screen, the board and the game-over dialogue, and turns the player's clicks and arrow keys into use case calls.
+- **Presentation**: Draws the title screen, the board and the game-over and pause dialogues, stacks the board over the title screen, and turns the player's clicks, arrow keys and Enter key into use case calls.
 - **Core**: Creates every layer instance and wires them together when the application starts.
 
 ## Clean Architecture Structure
@@ -94,9 +95,10 @@ SnakeGame/
 │   │   ├── AdvanceGameUseCase.java                    # Moves the snake one cell on each tick and stops the clock when the game ends
 │   │   ├── ClockListener.java                         # Listener the clock tells on each tick
 │   │   ├── GameClock.java                             # Contract for the clock that starts and stops the ticks
-│   │   ├── RestartGameUseCase.java                    # Respawns the snake, relocates the food and starts the clock again
+│   │   ├── PauseGameUseCase.java                      # Stops the clock so the game waits where it is
+│   │   ├── ResumeGameUseCase.java                     # Starts the clock again to keep playing
 │   │   ├── ShowGameUseCase.java                       # Exports the snake, the food and the score to their builders
-│   │   ├── StartGameUseCase.java                      # Starts the clock
+│   │   ├── StartGameUseCase.java                      # Respawns the snake, relocates the food, clears the score and starts the clock
 │   │   ├── TurnDownUseCase.java                       # Turns the snake down
 │   │   ├── TurnLeftUseCase.java                       # Turns the snake left
 │   │   ├── TurnRightUseCase.java                      # Turns the snake right
@@ -104,7 +106,7 @@ SnakeGame/
 │   ├── core/
 │   │   ├── App.java                                   # Holds the game's settings and assembles every layer on the event dispatch thread
 │   │   ├── ArrowKey.java                              # Creates the four arrow keys, each with its turn use case
-│   │   ├── GameScreen.java                            # Creates the window, the board with its game-over dialogue, and the title screen
+│   │   ├── GameScreen.java                            # Creates the window, the board with its game-over dialogue, the Enter key with its pause dialogue, and the title screen
 │   │   └── Gameplay.java                              # Builds the field, the food, the snake and the clock, and creates the game use cases
 │   ├── domain/
 │   │   ├── Direction.java                             # Moves a cell one step
@@ -122,28 +124,36 @@ SnakeGame/
 │   └── presentation/
 │       ├── design/
 │       │   ├── Ink.java                               # Tints shapes and text in the two shared colours
-│       │   ├── Smoothness.java                        # Smooths the edges of shapes and text
 │       │   └── Typeface.java                          # Sets the font family based on a weight and size
 │       ├── FoodView.java                              # Draws the food with its glow and shine
 │       ├── ScoreView.java                             # Writes the score in the top-left corner
 │       ├── SnakeView.java                             # Draws each segment of the snake as a rounded cell
-│       ├── SwingBoard.java                            # Draws the field and the game, repaints after each step and opens the dialogue at the end
+│       ├── SwingBoard.java                            # Draws the field and the game, repaints after each step and opens the game-over dialogue at the end
+│       ├── SwingDialog.java                           # Dialogue that blocks the game, closes only through one of its options and answers only to the mouse
 │       ├── SwingDownArrowKey.java                     # Turns the snake down when the player presses the down arrow
-│       ├── SwingGameOverDialog.java                   # Asks whether to try again, then restarts the game or closes the program
+│       ├── SwingEnterKey.java                         # Pauses the game and opens the pause dialogue when the player presses Enter
+│       ├── SwingGameOverDialog.java                   # Offers to try again or go back to the title screen when the game ends
 │       ├── SwingGrid.java                             # Converts cells to pixels
 │       ├── SwingLeftArrowKey.java                     # Turns the snake left when the player presses the left arrow
+│       ├── SwingMessage.java                          # Paints a dialogue's message above its row of option buttons
+│       ├── SwingOverlay.java                          # Fades a dark layer away over the window so each new screen appears gradually
+│       ├── SwingPauseDialog.java                      # Offers to resume the game or go back to the title screen while it's paused
+│       ├── SwingResumeOption.java                     # Resumes the game when it's paused
 │       ├── SwingRightArrowKey.java                    # Turns the snake right when the player presses the right arrow
 │       ├── SwingStartButton.java                      # Draws the Start button, shows the board on a click  and starts the game
 │       ├── SwingTitleScreen.java                      # Draws the title, the instructions and the Start button
+│       ├── SwingTitleScreenOption.java                # Takes the player from the board back to the title screen
+│       ├── SwingTryAgainOption.java                   # Starts a new game
 │       ├── SwingUpArrowKey.java                       # Turns the snake up when the player presses the up arrow
-│       └── SwingWindow.java                           # Application window that opens on the title screen and switches to the board
+│       └── SwingWindow.java                           # Application window that opens on the title screen, shows the board on top of it and goes back
 └── test/
     ├── application/
     │   ├── integration/
     │   │   ├── AdvanceGameUseCaseTest.java            # Checks how each tick either advances or ends the game
-    │   │   ├── RestartGameUseCaseTest.java            # Checks that restarting the game begins a new one
+    │   │   ├── PauseGameUseCaseTest.java              # Checks that pausing the game stops the clock
+    │   │   ├── ResumeGameUseCaseTest.java             # Checks that resuming the game starts the clock
     │   │   ├── ShowGameUseCaseTest.java               # Checks that each builder receives its part of the game
-    │   │   ├── StartGameUseCaseTest.java              # Checks that starting the game starts the clock
+    │   │   ├── StartGameUseCaseTest.java              # Checks that starting the game begins a new one and starts the clock
     │   │   ├── TurnDownUseCaseTest.java               # Checks that the snake turns down
     │   │   ├── TurnLeftUseCaseTest.java               # Checks that the snake turns left
     │   │   ├── TurnRightUseCaseTest.java              # Checks that the snake turns right
@@ -176,15 +186,17 @@ SnakeGame/
 
 ## Program Flow
 
-1. When the application starts, `App` assembles every layer on the event dispatch thread to open the window on the title screen. `Gameplay` creates a 30×20 field, the food on a random cell, the snake and the clock, and binds the clock's ticks to the advance use case.
+1. When the application starts, `App` assembles every layer on the event dispatch thread and opens the window on the title screen once `Gameplay` creates a 30×20 field, the food on a random cell, the snake and the clock (it binds every tick to the advance use case).
 
-2. Then, players can click on the **Start** button to switch the main window to the board and start the clock every 100 milliseconds.
+2. Players can click on **Start** button to show the board on top of the title screen and start a new game, which respawns a snake, moves the food, clears the score and starts the clock every 100 milliseconds.
 
-3. The snake will spawn, move one cell and bite on each tick, and players will be able to turn the snake in any direction. If its head reaches the food, the food moves to a random cell and tells the snake to grow by one segment and score a point.
+3. The snake moves one cell and bites on each tick, and players can turn the snake in any direction. If its head reaches the food, the food moves to a random cell and tells the snake to grow by one segment and score a point.
 
-4. After each tick, the snake reports whether the game goes on. If its head hits its own body or leaves the field, the advance use case stops the clock and the board opens the game-over dialogue. Otherwise, the board repaints the checkerboard and draws the snake, the food and the score through their builders.
+4. After each tick, the snake reports whether the game goes on. If its head hits its own body or leaves the field, the advance use case stops the clock and the board opens the game-over dialogue. Otherwise, the board repaints the checkerboard and draws the snake, the food and the score through their builders. 
 
-5. If players answer **Yes** in the game-over dialogue, the restart use case respawns the snake, moves the food, clears the score and starts the clock again. If they answer **No**, the program closes.
+5. Players can press **Enter** to pause the game and choose to go back to the **Title screen** or **Resume** the game (the resume use case starts the clock again and the snake goes on from where it stopped).
+
+6. In the game-over dialogue, players can choose to **Try again** (the start use case begins a new game on the same board) or go back to the **Title screen** (the board leaves the window and shows the title screen again).
 
 ## Libraries Used
 
@@ -198,18 +210,23 @@ SnakeGame/
 
 - **javax.swing.SwingUtilities**: Schedules the interface construction on the event dispatch thread.
 - **javax.swing.JFrame**: Shows the application window.
-- **javax.swing.JPanel**: Draws the title screen and the board.
-- **javax.swing.JOptionPane**: Asks whether to try again when the game ends.
-- **javax.swing.Timer**: Ticks the game at a fixed interval.
+- **javax.swing.JPanel**: Draws the title screen, the board and each dialogue's message.
+- **java.awt.CardLayout**: Stacks the board on top of the title screen and takes it away to go back.
+- **javax.swing.JDialog**: Shows the game-over and pause dialogues as undecorated, modal windows.
+- **javax.swing.JButton and AbstractAction**: Show each dialogue option with its label and run it on a click.
+- **javax.swing.BorderFactory and java.awt.FlowLayout**: Place a dialogue's option buttons below its message.
+- **javax.swing.Timer**: Ticks the game and the fade between screens at a fixed interval.
 - **java.awt.Graphics and Graphics2D**: Draw the shapes and text of each screen.
 - **java.awt.RenderingHints**: Smooths the edges of shapes and text.
+- **java.awt.AlphaComposite**: Lets the dark layer over a new screen fade away.
 - **java.awt.Color**: Defines every colour in the game.
 - **java.awt.Font**: Sets the typeface of every text in the game.
-- **java.awt.FontMetrics**: Measures text so the title screen and the Start button can centre it.
+- **java.awt.FontMetrics**: Measures text so the title screen, the Start button and the dialogues can centre it.
 - **java.awt.Dimension**: Sizes the window from the field's cells.
 - **java.awt.Point**: Marks where the Start button sits.
 - **java.awt.Component**: Reports the size of the screen the player clicked.
-- **java.awt.event.KeyAdapter and KeyEvent**: Receive the arrow keys.
+- **java.awt.event.KeyAdapter and KeyEvent**: Receive the arrow keys and the Enter key.
+- **java.awt.event.ActionListener and ActionEvent**: Close a dialogue once one of its options is picked.
 - **java.awt.event.MouseAdapter and MouseEvent**: Receive the click on the Start button.
 
 ## Quality Assurance
@@ -227,8 +244,13 @@ The acceptance scenarios drive the user interface the way a player does and ensu
 3. **Quick turns:** pressing two arrows between steps never makes the snake crash into its neck.
 4. **Eating:** reaching the food adds one segment and one point, and the food appears on a new random cell.
 5. **Crashing:** hitting the snake's own body or leaving the field opens the game-over dialogue.
-6. **Restarting:** answering **Yes** starts a new game, respawns the snake and resets the score to zero.
-7. **Exiting:** answering **No** closes the program.
+6. **Trying again:** clicking on **Try again** starts a new game, respawns the snake and resets the score to zero.
+7. **Leaving after a game over:** clicking on **Title screen** shows the title screen, and clicking on **Start** from there begins a new game, not the crashed one.
+8. **Pausing:** pressing **Enter** stops the snake and opens the pause dialogue. Holding Enter or pressing it again doesn't pick an option.
+9. **Resuming:** clicking on **Resume** makes the snake go on from where it stopped, with the same length and score.
+10. **Leaving a paused game:** clicking on **Title screen** shows the title screen, and clicking on **Start** from there begins a new game, not the paused one.
+11. **Unclosable dialogues:** neither dialogue has a close button, and Escape, Alt+F4, Space and Enter don't close it or pick an option.
+12. **Keys on the title screen:** pressing Enter or an arrow key on the title screen does nothing.
 
 ## License
 

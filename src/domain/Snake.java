@@ -59,12 +59,12 @@ public final class Snake implements FoodListener {
         segments.removeLast();
     }
 
-    public void change(Direction direction) {
+    public void change(Direction candidate) {
         Position head = segments.getFirst();
         Position neck = segments.get(1);
-        Position destination = direction.translate(head);
+        Position destination = candidate.translate(head);
         if (!destination.matches(neck)) {
-            this.direction = direction;
+            direction = candidate;
         }
     }
 

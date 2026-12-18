@@ -19,14 +19,15 @@ public final class App {
     private static void start() {
         Gameplay gameplay = new Gameplay(COLUMNS, ROWS, TICK_DELAY);
         GameScreen screen = new GameScreen(TITLE, new SwingGrid(CELL_SIZE), gameplay);
-        SwingBoard board = screen.createBoard();
+        SwingWindow window = screen.createWindow(COLUMNS, ROWS);
+        SwingBoard board = screen.createBoard(window);
         gameplay.announce(board);
         ArrowKey keys = new ArrowKey(gameplay);
         board.addKeyListener(keys.createUpArrowKey());
         board.addKeyListener(keys.createDownArrowKey());
         board.addKeyListener(keys.createLeftArrowKey());
         board.addKeyListener(keys.createRightArrowKey());
-        SwingWindow window = screen.createWindow(COLUMNS, ROWS);
+        board.addKeyListener(screen.createEnterKey(window));
         window.open(screen.createTitleScreen(window, board));
     }
 }

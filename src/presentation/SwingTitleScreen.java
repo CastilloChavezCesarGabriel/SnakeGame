@@ -4,9 +4,9 @@ import java.awt.Color;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import javax.swing.JPanel;
 import presentation.design.Ink;
-import presentation.design.Smoothness;
 import presentation.design.Typeface;
 
 public final class SwingTitleScreen extends JPanel {
@@ -28,29 +28,29 @@ public final class SwingTitleScreen extends JPanel {
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
         Graphics2D surface = (Graphics2D) graphics;
-        Smoothness.HIGH.apply(surface);
+        surface.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        surface.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_LCD_HRGB);
         Ink.DARK.tint(surface);
         surface.fillRect(0, 0, getWidth(), getHeight());
-        announce(surface);
-        instruct(surface);
-        int width = getWidth();
-        int height = getHeight();
-        button.paint(surface, width, height);
+        int headline = getHeight() / 3;
+        announce(surface, headline);
+        instruct(surface, headline);
+        button.paint(surface, getWidth(), getHeight());
     }
 
-    private void announce(Graphics2D surface) {
+    private void announce(Graphics2D surface, int headline) {
         Ink.GREEN.tint(surface);
         Typeface.BOLD.apply(surface, HEADLINE_SIZE);
         FontMetrics metrics = surface.getFontMetrics();
         int column = (getWidth() - metrics.stringWidth(title)) / 2;
-        surface.drawString(title, column, getHeight() / 3);
+        surface.drawString(title, column, headline);
     }
 
-    private void instruct(Graphics2D surface) {
+    private void instruct(Graphics2D surface, int headline) {
         surface.setColor(MUTED);
         Typeface.PLAIN.apply(surface, BODY_SIZE);
         FontMetrics metrics = surface.getFontMetrics();
         int column = (getWidth() - metrics.stringWidth(INSTRUCTION)) / 2;
-        surface.drawString(INSTRUCTION, column, getHeight() / 3 + OFFSET);
+        surface.drawString(INSTRUCTION, column, headline + OFFSET);
     }
 }

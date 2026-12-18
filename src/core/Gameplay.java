@@ -1,7 +1,8 @@
 package core;
 
 import application.AdvanceGameUseCase;
-import application.RestartGameUseCase;
+import application.PauseGameUseCase;
+import application.ResumeGameUseCase;
 import application.ShowGameUseCase;
 import application.StartGameUseCase;
 import application.TurnDownUseCase;
@@ -31,11 +32,15 @@ public final class Gameplay {
     }
 
     public StartGameUseCase createStartGameUseCase() {
-        return new StartGameUseCase(clock);
+        return new StartGameUseCase(snake, food, clock);
     }
 
-    public RestartGameUseCase createRestartGameUseCase() {
-        return new RestartGameUseCase(snake, food, clock);
+    public PauseGameUseCase createPauseGameUseCase() {
+        return new PauseGameUseCase(clock);
+    }
+
+    public ResumeGameUseCase createResumeGameUseCase() {
+        return new ResumeGameUseCase(clock);
     }
 
     public ShowGameUseCase createShowGameUseCase() {

@@ -5,9 +5,9 @@ import domain.GameListener;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import javax.swing.JPanel;
 import presentation.design.Ink;
-import presentation.design.Smoothness;
 
 public final class SwingBoard extends JPanel implements GameListener {
     private static final Color CHECKER = new Color(30, 30, 52);
@@ -39,7 +39,8 @@ public final class SwingBoard extends JPanel implements GameListener {
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
         Graphics2D surface = (Graphics2D) graphics;
-        Smoothness.HIGH.apply(surface);
+        surface.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        surface.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_LCD_HRGB);
         fill(surface);
         tile(surface);
         outline(surface);

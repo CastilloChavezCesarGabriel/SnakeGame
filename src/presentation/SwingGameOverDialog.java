@@ -1,26 +1,22 @@
 package presentation;
 
-import application.RestartGameUseCase;
+import application.StartGameUseCase;
 import java.awt.Component;
-import javax.swing.JOptionPane;
 
 public final class SwingGameOverDialog {
-    private final String title;
-    private final RestartGameUseCase restartGame;
+    private static final String MESSAGE = "Game over!";
+    private final SwingTryAgainOption tryAgain;
+    private final SwingTitleScreenOption titleScreen;
 
-    public SwingGameOverDialog(String title, RestartGameUseCase restartGame) {
-        this.title = title;
-        this.restartGame = restartGame;
+    public SwingGameOverDialog(StartGameUseCase startGame, SwingWindow window, SwingOverlay overlay) {
+        this.tryAgain = new SwingTryAgainOption(startGame, overlay);
+        this.titleScreen = new SwingTitleScreenOption(window);
     }
 
-    public void ask(Component parent) {
-        int answer = JOptionPane.showConfirmDialog(
-            parent, "Game Over! Try again?", title, JOptionPane.YES_NO_OPTION);
-
-        if (answer == JOptionPane.YES_OPTION) {
-            restartGame.execute();
-        } else {
-            System.exit(0);
-        }
+    public void ask(Component screen) {
+        SwingDialog dialog = new SwingDialog(MESSAGE);
+        dialog.offer(tryAgain);
+        dialog.offer(titleScreen);
+        dialog.ask(screen);
     }
 }
