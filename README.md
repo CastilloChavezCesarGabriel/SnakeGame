@@ -257,4 +257,4 @@ Creative Commons Attribution 4.0 International Licence (CC BY 4.0).
 
 ## Acknowledgements
 
-This project applies clean code principles. It uses Clean Architecture to keep Swing apart from the domain and the use cases, and it takes design advice from *Clean Architecture* by Robert C. Martin and from Codigus.
+This project takes design advice from *Clean Architecture* by Robert C. Martin and from Codigus.
