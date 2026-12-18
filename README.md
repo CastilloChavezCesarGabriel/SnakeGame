@@ -10,7 +10,6 @@ This Java desktop application recreates the famous Snake Game to allow players s
 - One extra segment and one point for every meal.
 - Game over message when the snake hits its own body or leaves the field.
 - Game-over dialogue for trying again or going back to the title screen.
-- Enter key for pausing the game.
 - Dark 30×20 checkerboard field with rounded segments, glowing food and smooth edges.
 
 ## Dependencies
