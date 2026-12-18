@@ -1,6 +1,5 @@
 package core;
 
-import java.awt.Dimension;
 import presentation.SwingBoard;
 import presentation.SwingEnterKey;
 import presentation.SwingGameOverDialog;
@@ -25,9 +24,7 @@ public final class GameScreen {
     }
 
     public SwingWindow createWindow(int columns, int rows) {
-        int width = grid.measure(columns);
-        int height = grid.measure(rows);
-        return new SwingWindow(title, new Dimension(width, height), overlay);
+        return new SwingWindow(title, grid.span(columns, rows), overlay);
     }
 
     public SwingBoard createBoard(SwingWindow window) {

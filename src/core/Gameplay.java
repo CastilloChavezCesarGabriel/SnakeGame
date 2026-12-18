@@ -20,11 +20,11 @@ public final class Gameplay {
     private final Snake snake;
     private final SwingClock clock;
 
-    public Gameplay(int columns, int rows, int tickDelay) {
+    public Gameplay(int columns, int rows) {
         PlayArea area = new PlayArea(columns, rows);
         this.food = new Food(area);
         this.snake = new Snake(area, food);
-        this.clock = new SwingClock(tickDelay);
+        this.clock = new SwingClock();
     }
 
     public void announce(GameListener screen) {
