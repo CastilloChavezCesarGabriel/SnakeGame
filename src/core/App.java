@@ -1,9 +1,9 @@
 package core;
 
 import javax.swing.SwingUtilities;
-import presentation.SwingBoard;
-import presentation.SwingGrid;
-import presentation.SwingWindow;
+import presentation.board.SwingBoard;
+import presentation.board.SwingGrid;
+import presentation.window.SwingWindow;
 
 public final class App {
     private static final String TITLE = "Snake Game";

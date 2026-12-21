@@ -123,38 +123,46 @@ SnakeGame/
 │   ├── infrastructure/
 │   │   └── SwingClock.java                            # Ticks the game with a Swing timer
 │   └── presentation/
+│       ├── arrowkey/
+│       │   ├── SwingDownArrowKey.java                 # Turns the snake down when the player presses the down arrow
+│       │   ├── SwingLeftArrowKey.java                 # Turns the snake left when the player presses the left arrow
+│       │   ├── SwingRightArrowKey.java                # Turns the snake right when the player presses the right arrow
+│       │   └── SwingUpArrowKey.java                   # Turns the snake up when the player presses the up arrow
+│       ├── board/
+│       │   ├── FoodView.java                          # Draws the food with its glow and shine
+│       │   ├── ScoreView.java                         # Writes the score in the top-left corner
+│       │   ├── SnakeView.java                         # Draws each segment of the snake as a rounded cell
+│       │   ├── SwingBoard.java                        # Draws the field and the game, repaints after each step and opens the new game dialogue when the snake crashes or wins
+│       │   └── SwingGrid.java                         # Converts cells to pixels
 │       ├── design/
 │       │   ├── Ink.java                               # Tints shapes and text in the two shared colours
 │       │   └── Typeface.java                          # Sets the font family based on a weight and size
-│       ├── ConfettiColor.java                         # Tints each square of confetti
-│       ├── ConfettiRange.java                         # Picks where a square of confetti starts, how far it falls and how much it turns
-│       ├── FoodView.java                              # Draws the food with its glow and shine
-│       ├── Headline.java                              # Writes a dialogue's message on its card
-│       ├── ScoreView.java                             # Writes the score in the top-left corner
-│       ├── SnakeView.java                             # Draws each segment of the snake as a rounded cell
-│       ├── SwingBoard.java                            # Draws the field and the game, repaints after each step and opens the new game dialogue when the snake crashes or wins
-│       ├── SwingCheeringHeadline.java                 # Bounces the win message for a few seconds until it rests
-│       ├── SwingConfetti.java                         # Lets confetti fall over the win dialogue for a few seconds
-│       ├── SwingConfettiParticle.java                 # Falls and turns as one small square of confetti
-│       ├── SwingDialog.java                           # Dialogue that blocks the game, closes only through one of its options and answers only to the mouse
-│       ├── SwingDownArrowKey.java                     # Turns the snake down when the player presses the down arrow
-│       ├── SwingEnterKey.java                         # Pauses the game and opens the pause dialogue when the player presses Enter
-│       ├── SwingGrid.java                             # Converts cells to pixels
-│       ├── SwingLeftArrowKey.java                     # Turns the snake left when the player presses the left arrow
-│       ├── SwingMessage.java                          # Paints a dialogue's message above its row of option buttons
-│       ├── SwingNewGameDialog.java                    # Offers to try again or go back to the title screen after crashing, or celebrates with confetti when players win
-│       ├── SwingOverlay.java                          # Fades a dark layer away over the window so each new screen appears gradually
-│       ├── SwingPauseDialog.java                      # Offers to resume the game or go back to the title screen while it's paused
-│       ├── SwingResumeOption.java                     # Resumes the game when it's paused
-│       ├── SwingRightArrowKey.java                    # Turns the snake right when the player presses the right arrow
-│       ├── SwingStartButton.java                      # Draws the Start button, shows the board on a click  and starts the game
-│       ├── SwingStillHeadline.java                    # Writes a dialogue's message and centers it above its options
-│       ├── SwingTimeline.java                         # Measures how long an animation has run and asks for its next frame
-│       ├── SwingTitleScreen.java                      # Draws the title, the instructions and the Start button
-│       ├── SwingTitleScreenOption.java                # Takes the player from the board back to the title screen
-│       ├── SwingTryAgainOption.java                   # Starts a new game
-│       ├── SwingUpArrowKey.java                       # Turns the snake up when the player presses the up arrow
-│       └── SwingWindow.java                           # Application window that opens on the title screen, shows the board on top of it and goes back
+│       ├── dialog/
+│       │   ├── Headline.java                          # Writes a dialogue's message on its card
+│       │   ├── SwingDialog.java                       # Dialogue that blocks the game, closes only through one of its options and answers only to the mouse
+│       │   ├── SwingMessage.java                      # Paints a dialogue's message above its row of option buttons
+│       │   └── SwingStillHeadline.java                # Writes a dialogue's message and centers it above its options
+│       ├── newgame/
+│       │   ├── SwingNewGameDialog.java                # Offers to try again or go back to the title screen after crashing, or celebrates with confetti when players win
+│       │   └── SwingTryAgainOption.java               # Starts a new game
+│       ├── pause/
+│       │   ├── SwingEnterKey.java                     # Pauses the game and opens the pause dialogue when the player presses Enter
+│       │   ├── SwingPauseDialog.java                  # Offers to resume the game or go back to the title screen while it's paused
+│       │   └── SwingResumeOption.java                 # Resumes the game when it's paused
+│       ├── title/
+│       │   ├── SwingStartButton.java                  # Draws the Start button, shows the board on a click  and starts the game
+│       │   ├── SwingTitleScreen.java                  # Draws the title, the instructions and the Start button
+│       │   └── SwingTitleScreenOption.java            # Takes the player from the board back to the title screen
+│       ├── victory/
+│       │   ├── ConfettiColor.java                     # Tints each square of confetti
+│       │   ├── ConfettiRange.java                     # Picks where a square of confetti starts, how far it falls and how much it turns
+│       │   ├── SwingCheeringHeadline.java             # Bounces the win message for a few seconds until it rests
+│       │   ├── SwingConfetti.java                     # Lets confetti fall over the win dialogue for a few seconds
+│       │   ├── SwingConfettiParticle.java             # Falls and turns as one small square of confetti
+│       │   └── SwingTimeline.java                     # Measures how long an animation has run and asks for its next frame
+│       └── window/
+│           ├── SwingOverlay.java                      # Fades a dark layer away over the window so each new screen appears gradually
+│           └── SwingWindow.java                       # Application window that opens on the title screen, shows the board on top of it and goes back
 └── test/
     ├── application/
     │   ├── integration/

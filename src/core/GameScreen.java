@@ -1,14 +1,14 @@
 package core;
 
-import presentation.SwingBoard;
-import presentation.SwingEnterKey;
-import presentation.SwingGrid;
-import presentation.SwingNewGameDialog;
-import presentation.SwingOverlay;
-import presentation.SwingPauseDialog;
-import presentation.SwingStartButton;
-import presentation.SwingTitleScreen;
-import presentation.SwingWindow;
+import presentation.board.SwingBoard;
+import presentation.pause.SwingEnterKey;
+import presentation.board.SwingGrid;
+import presentation.newgame.SwingNewGameDialog;
+import presentation.window.SwingOverlay;
+import presentation.pause.SwingPauseDialog;
+import presentation.title.SwingStartButton;
+import presentation.title.SwingTitleScreen;
+import presentation.window.SwingWindow;
 
 public final class GameScreen {
     private final String title;

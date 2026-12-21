@@ -1,9 +1,9 @@
 package core;
 
-import presentation.SwingDownArrowKey;
-import presentation.SwingLeftArrowKey;
-import presentation.SwingRightArrowKey;
-import presentation.SwingUpArrowKey;
+import presentation.arrowkey.SwingDownArrowKey;
+import presentation.arrowkey.SwingLeftArrowKey;
+import presentation.arrowkey.SwingRightArrowKey;
+import presentation.arrowkey.SwingUpArrowKey;
 
 public final class ArrowKey {
     private final Gameplay gameplay;
