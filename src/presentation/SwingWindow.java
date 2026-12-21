@@ -17,15 +17,11 @@ public final class SwingWindow {
         this.cards = new CardLayout();
         this.screens = new JPanel(cards);
         this.overlay = overlay;
-        screens.setPreferredSize(size);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setResizable(false);
-        frame.setContentPane(screens);
-        frame.setGlassPane(overlay);
+        build(size);
     }
 
-    public void open(SwingTitleScreen titleScreen) {
-        screens.add(titleScreen);
+    public void open(Component screen) {
+        screens.add(screen);
         frame.pack();
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
@@ -46,5 +42,13 @@ public final class SwingWindow {
         screens.revalidate();
         screens.repaint();
         overlay.fade();
+    }
+
+    private void build(Dimension size) {
+        screens.setPreferredSize(size);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setResizable(false);
+        frame.setContentPane(screens);
+        frame.setGlassPane(overlay);
     }
 }

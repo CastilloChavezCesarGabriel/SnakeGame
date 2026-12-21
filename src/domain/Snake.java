@@ -26,6 +26,7 @@ public final class Snake implements FoodListener {
         Position tail = segments.getLast();
         segments.addLast(tail);
         score.increment();
+        food.relocate(List.copyOf(segments));
     }
 
     public void exportSegment(PositionBuilder builder) {
@@ -50,6 +51,7 @@ public final class Snake implements FoodListener {
         }
 
         score.reset();
+        food.relocate(List.copyOf(segments));
     }
 
     public void move() {
@@ -77,7 +79,7 @@ public final class Snake implements FoodListener {
         if (hasCollided() || isOut()) {
             listener.onEnd();
         } else {
-            listener.onAdvance();
+            area.report(List.copyOf(segments), listener);
         }
     }
 

@@ -2,8 +2,8 @@ package core;
 
 import presentation.SwingBoard;
 import presentation.SwingEnterKey;
-import presentation.SwingGameOverDialog;
 import presentation.SwingGrid;
+import presentation.SwingNewGameDialog;
 import presentation.SwingOverlay;
 import presentation.SwingPauseDialog;
 import presentation.SwingStartButton;
@@ -28,7 +28,7 @@ public final class GameScreen {
     }
 
     public SwingBoard createBoard(SwingWindow window) {
-        SwingGameOverDialog dialog = new SwingGameOverDialog(gameplay.createStartGameUseCase(), window, overlay);
+        SwingNewGameDialog dialog = new SwingNewGameDialog(gameplay.createStartGameUseCase(), window, overlay);
         return new SwingBoard(gameplay.createShowGameUseCase(), grid, dialog);
     }
 

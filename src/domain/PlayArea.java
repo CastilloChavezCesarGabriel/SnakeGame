@@ -1,25 +1,63 @@
 package domain;
 
-import java.util.Random;
+import java.util.ArrayList;
+import java.util.List;
 
 public final class PlayArea {
     private final int columns;
     private final int rows;
-    private final Random random;
 
     public PlayArea(int columns, int rows) {
         this.columns = columns;
         this.rows = rows;
-        this.random = new Random();
     }
 
     public boolean contains(Position position) {
         return position.isWithin(columns, rows);
     }
 
-    public Position pick() {
-        int column = random.nextInt(columns);
-        int row = random.nextInt(rows);
-        return new Position(column, row);
+    public void exclude(List<Position> body, PlayAreaListener listener) {
+        if (!isFull(body)) {
+            listener.onExclude(gather(body));
+        }
+    }
+
+    public void report(List<Position> body, GameListener listener) {
+        if (isFull(body)) {
+            listener.onWin();
+        } else {
+            listener.onAdvance();
+        }
+    }
+
+    private List<Position> gather(List<Position> body) {
+        List<Position> free = new ArrayList<>();
+        for (int index = 0; index < columns * rows; index++) {
+            Position cell = locate(index);
+            if (isFree(cell, body)) {
+                free.add(cell);
+            }
+        }
+
+        return free;
+    }
+
+    private boolean isFull(List<Position> body) {
+        List<Position> free = gather(body);
+        return free.isEmpty();
+    }
+
+    private boolean isFree(Position cell, List<Position> body) {
+        for (Position segment : body) {
+            if (segment.matches(cell)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private Position locate(int index) {
+        return new Position(index % columns, index / columns);
     }
 }

@@ -24,6 +24,11 @@ public final class MockGameListener implements GameListener {
         expect(GameEvent.END);
     }
 
+    @Override
+    public void onWin() {
+        expect(GameEvent.WIN);
+    }
+
     public void verify() {
         assertTrue(events.isEmpty(), "An expected game event never arrived");
     }

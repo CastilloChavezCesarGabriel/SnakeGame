@@ -2,5 +2,6 @@ package domain;
 
 public enum GameEvent {
     ADVANCE,
-    END
+    END,
+    WIN
 }

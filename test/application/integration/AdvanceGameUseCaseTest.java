@@ -71,6 +71,42 @@ class AdvanceGameUseCaseTest {
     }
 
     @Test
+    void execute_whenTheSnakeFillsTheArea_tellsTheScreenItWon() {
+        MockGameListener screen = new MockGameListener(GameEvent.WIN);
+        Snake snake = new Snake(cell, new Food(cell));
+        AdvanceGameUseCase approach = new AdvanceGameUseCase(snake, new DummyGameClock(), new DummyGameListener());
+        AdvanceGameUseCase advanceGame = new AdvanceGameUseCase(snake, new DummyGameClock(), screen);
+        steer(snake, approach, Direction.UP, 5);
+        steer(snake, approach, Direction.LEFT, 7);
+        advanceGame.execute();
+        screen.verify();
+    }
+
+    @Test
+    void execute_whenTheSnakeFillsTheArea_stopsTheClock() {
+        MockGameClock clock = new MockGameClock(ClockEvent.STOP);
+        Snake snake = new Snake(cell, new Food(cell));
+        AdvanceGameUseCase approach = new AdvanceGameUseCase(snake, new DummyGameClock(), new DummyGameListener());
+        AdvanceGameUseCase advanceGame = new AdvanceGameUseCase(snake, clock, new DummyGameListener());
+        steer(snake, approach, Direction.UP, 5);
+        steer(snake, approach, Direction.LEFT, 7);
+        advanceGame.execute();
+        clock.verify();
+    }
+
+    @Test
+    void execute_whenTheSnakeFillsTheArea_leavesNoFoodOnTheField() {
+        Food food = new Food(cell);
+        Snake snake = new Snake(cell, food);
+        AdvanceGameUseCase advanceGame = new AdvanceGameUseCase(snake, new DummyGameClock(), new DummyGameListener());
+        MockPositionBuilder foodCell = new MockPositionBuilder();
+        steer(snake, advanceGame, Direction.UP, 5);
+        steer(snake, advanceGame, Direction.LEFT, 8);
+        food.export(foodCell);
+        foodCell.verify();
+    }
+
+    @Test
     void onTick_advancesTheGame() {
         MockGameListener screen = new MockGameListener(GameEvent.ADVANCE);
         Snake snake = new Snake(field, new Food(field));

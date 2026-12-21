@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="archunit" type="repository">
+    <properties maven-id="com.tngtech.archunit:archunit:1.4.1" />
+    <CLASSES>
+      <root url="jar://$MAVEN_REPOSITORY$/com/tngtech/archunit/archunit/1.4.1/archunit-1.4.1.jar!/" />
+      <root url="jar://$MAVEN_REPOSITORY$/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

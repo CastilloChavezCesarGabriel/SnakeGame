@@ -8,11 +8,13 @@ import javax.swing.JButton;
 import javax.swing.JDialog;
 
 public final class SwingDialog extends JDialog implements ActionListener {
-    public SwingDialog(String message) {
-        setModalityType(ModalityType.APPLICATION_MODAL);
-        setUndecorated(true);
-        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
-        setContentPane(new SwingMessage(message));
+    public SwingDialog(Headline headline) {
+        build(headline);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent event) {
+        dispose();
     }
 
     public void offer(Action option) {
@@ -28,8 +30,10 @@ public final class SwingDialog extends JDialog implements ActionListener {
         setVisible(true);
     }
 
-    @Override
-    public void actionPerformed(ActionEvent event) {
-        dispose();
+    private void build(Headline headline) {
+        setModalityType(ModalityType.APPLICATION_MODAL);
+        setUndecorated(true);
+        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
+        setContentPane(new SwingMessage(headline));
     }
 }

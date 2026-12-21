@@ -35,4 +35,10 @@ public final class AdvanceGameUseCase implements ClockListener, GameListener {
         clock.stop();
         screen.onEnd();
     }
+
+    @Override
+    public void onWin() {
+        clock.stop();
+        screen.onWin();
+    }
 }

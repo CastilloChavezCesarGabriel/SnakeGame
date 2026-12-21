@@ -32,7 +32,7 @@ public final class Gameplay {
     }
 
     public StartGameUseCase createStartGameUseCase() {
-        return new StartGameUseCase(snake, food, clock);
+        return new StartGameUseCase(snake, clock);
     }
 
     public PauseGameUseCase createPauseGameUseCase() {

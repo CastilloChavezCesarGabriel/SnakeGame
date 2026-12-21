@@ -14,7 +14,7 @@ public final class SwingPauseDialog {
     }
 
     public void ask(Component screen) {
-        SwingDialog dialog = new SwingDialog(MESSAGE);
+        SwingDialog dialog = new SwingDialog(new SwingStillHeadline(MESSAGE));
         dialog.offer(resume);
         dialog.offer(titleScreen);
         dialog.ask(screen);

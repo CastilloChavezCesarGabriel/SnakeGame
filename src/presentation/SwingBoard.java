@@ -12,14 +12,16 @@ import presentation.design.Ink;
 public final class SwingBoard extends JPanel implements GameListener {
     private static final Color CHECKER = new Color(30, 30, 52);
     private static final Color BORDER = new Color(55, 55, 85);
+    private static final String GAME_OVER = "Game over!";
+    private static final String WIN = "You win!";
     private final ShowGameUseCase showGame;
     private final SwingGrid grid;
-    private final SwingGameOverDialog dialog;
+    private final SwingNewGameDialog newGame;
 
-    public SwingBoard(ShowGameUseCase showGame, SwingGrid grid, SwingGameOverDialog dialog) {
+    public SwingBoard(ShowGameUseCase showGame, SwingGrid grid, SwingNewGameDialog newGame) {
         this.showGame = showGame;
         this.grid = grid;
-        this.dialog = dialog;
+        this.newGame = newGame;
         setFocusable(true);
     }
 
@@ -30,9 +32,14 @@ public final class SwingBoard extends JPanel implements GameListener {
 
     @Override
     public void onEnd() {
-        dialog.ask(this);
-        requestFocusInWindow();
-        repaint();
+        newGame.ask(this, new SwingStillHeadline(GAME_OVER));
+        restore();
+    }
+
+    @Override
+    public void onWin() {
+        newGame.celebrate(this, new SwingCheeringHeadline(WIN));
+        restore();
     }
 
     @Override
@@ -48,6 +55,11 @@ public final class SwingBoard extends JPanel implements GameListener {
         FoodView foodView = new FoodView(surface, grid);
         ScoreView scoreView = new ScoreView(surface);
         showGame.execute(snakeView, foodView, scoreView);
+    }
+
+    private void restore() {
+        requestFocusInWindow();
+        repaint();
     }
 
     private void fill(Graphics2D surface) {

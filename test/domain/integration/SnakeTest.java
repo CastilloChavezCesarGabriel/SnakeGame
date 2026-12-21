@@ -1,16 +1,20 @@
 package domain.integration;
 
 import domain.Direction;
+import domain.MockFoodListener;
 import domain.MockGameListener;
 import domain.MockPositionBuilder;
 import domain.MockScoreBuilder;
 import domain.Food;
 import domain.GameEvent;
 import domain.PlayArea;
+import domain.Position;
 import domain.Snake;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class SnakeTest {
+    private static final int ROUNDS = 300;
     private final PlayArea area = new PlayArea(30, 20);
 
     @Test
@@ -122,6 +126,22 @@ class SnakeTest {
     }
 
     @Test
+    void spawn_placesTheFoodOffTheBody() {
+        PlayArea corner = new PlayArea(9, 6);
+        Food food = new Food(corner);
+        Snake snake = new Snake(corner, food);
+        List<Position> body = List.of(
+                new Position(8, 5),
+                new Position(7, 5),
+                new Position(6, 5),
+                new Position(5, 5));
+        for (int round = 0; round < ROUNDS; round++) {
+            snake.spawn();
+            feed(food, body);
+        }
+    }
+
+    @Test
     void bite_whenTheHeadReachesTheFood_feedsTheSnake() {
         Snake snake = createSnake(new PlayArea(1, 1));
         MockScoreBuilder points = new MockScoreBuilder(1);
@@ -165,6 +185,12 @@ class SnakeTest {
 
     private Snake createSnake(PlayArea area) {
         return new Snake(area, new Food(area));
+    }
+
+    private void feed(Food food, List<Position> body) {
+        for (Position segment : body) {
+            food.feed(segment, new MockFoodListener());
+        }
     }
 
     private void steer(Snake snake, Direction direction, int steps) {
