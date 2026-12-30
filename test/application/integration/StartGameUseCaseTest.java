@@ -53,7 +53,8 @@ class StartGameUseCaseTest {
         Snake snake = new Snake(area, food);
         MockPositionBuilder cell = new MockPositionBuilder(new int[]{0, 0});
         StartGameUseCase startGame = new StartGameUseCase(snake, new DummyGameClock());
-        food.relocate(List.of(new Position(0, 0)));
+        List<Position> body = List.of(new Position(0, 0));
+        food.relocate(body);
         startGame.execute();
         food.export(cell);
         cell.verify();

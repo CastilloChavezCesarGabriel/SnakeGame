@@ -14,7 +14,8 @@ public final class PlayArea {
 
     public void exclude(List<Position> body, PlayAreaListener listener) {
         if (!isFull(body)) {
-            listener.onExclude(gather(body));
+            List<Position> free = gather(body);
+            listener.onExclude(free);
         }
     }
 

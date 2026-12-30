@@ -29,11 +29,13 @@ public final class ObjectGraph {
 
     public List<String> trace() throws IllegalAccessException {
         List<Object> objects = discover();
-        DirectedGraph graph = new DirectedGraph(connect(objects));
+        List<List<Integer>> edges = connect(objects);
+        DirectedGraph graph = new DirectedGraph(edges);
         Set<String> cycles = new TreeSet<>();
         for (Set<Integer> component : graph.group()) {
             for (int node : component) {
-                cycles.add(describe(graph.close(node, component), objects));
+                List<Integer> cycle = graph.close(node, component);
+                cycles.add(describe(cycle, objects));
             }
         }
 
@@ -54,7 +56,8 @@ public final class ObjectGraph {
                 objects.add(value);
             }
 
-            pending.addAll(open(value));
+            List<Object> contents = open(value);
+            pending.addAll(contents);
         }
 
         return objects;
@@ -181,7 +184,8 @@ public final class ObjectGraph {
             labels.add(label(objects.get(node)));
         }
 
-        int first = labels.indexOf(Collections.min(labels));
+        String firstLabel = Collections.min(labels);
+        int first = labels.indexOf(firstLabel);
         List<String> rotated = new ArrayList<>(labels.subList(first, labels.size()));
         rotated.addAll(labels.subList(0, first));
         rotated.add(rotated.getFirst());

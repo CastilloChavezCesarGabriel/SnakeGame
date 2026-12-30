@@ -13,7 +13,8 @@ public final class Food implements PlayAreaListener {
         this.area = area;
         this.random = new Random();
         this.positions = new ArrayList<>();
-        relocate(List.of());
+        List<Position> body = List.of();
+        relocate(body);
     }
 
     @Override

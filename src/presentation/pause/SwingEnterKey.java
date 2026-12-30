@@ -1,6 +1,7 @@
 package presentation.pause;
 
 import application.PauseGameUseCase;
+import java.awt.Component;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
@@ -16,8 +17,9 @@ public final class SwingEnterKey extends KeyAdapter {
     @Override
     public void keyPressed(KeyEvent event) {
         if (event.getKeyCode() == KeyEvent.VK_ENTER) {
+            Component screen = event.getComponent();
             pauseGame.execute();
-            dialog.ask(event.getComponent());
+            dialog.ask(screen);
         }
     }
 }

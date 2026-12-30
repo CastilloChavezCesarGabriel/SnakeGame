@@ -55,7 +55,8 @@ class FoodTest {
         PlayArea pair = new PlayArea(2, 1);
         MockPositionBuilder cell = new MockPositionBuilder(new int[]{1, 0});
         Food food = new Food(pair);
-        food.relocate(List.of(new Position(0, 0)));
+        List<Position> body = List.of(new Position(0, 0));
+        food.relocate(body);
         food.export(cell);
         cell.verify();
     }
@@ -64,7 +65,8 @@ class FoodTest {
     void relocate_whenNoCellIsFree_leavesNoFoodOnTheField() {
         MockPositionBuilder cell = new MockPositionBuilder();
         Food food = new Food(area);
-        food.relocate(List.of(new Position(0, 0)));
+        List<Position> body = List.of(new Position(0, 0));
+        food.relocate(body);
         food.export(cell);
         cell.verify();
     }
