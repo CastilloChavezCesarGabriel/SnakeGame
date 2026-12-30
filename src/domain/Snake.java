@@ -76,10 +76,11 @@ public final class Snake implements FoodListener {
     }
 
     public void report(GameListener listener) {
-        if (hasCollided() || isOut()) {
+        if (hasCollided()) {
             listener.onEnd();
         } else {
-            area.report(List.copyOf(segments), listener);
+            Position head = segments.getFirst();
+            area.report(head, List.copyOf(segments), listener);
         }
     }
 
@@ -94,10 +95,5 @@ public final class Snake implements FoodListener {
         }
 
         return false;
-    }
-
-    private boolean isOut() {
-        Position head = segments.getFirst();
-        return !area.contains(head);
     }
 }

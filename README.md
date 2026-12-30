@@ -113,13 +113,13 @@ SnakeGame/
 │   │   ├── Food.java                                  # Lies on a free cell of the field, feeds the snake when the head reaches it and picks a new free cell randomly, or leaves the field when none is left
 │   │   ├── FoodListener.java                          # Hears each meal
 │   │   ├── GameListener.java                          # Hears whether a step has advanced, ended or won the game
-│   │   ├── PlayArea.java                              # Tells whether a cell lies inside the field and which cells are free
+│   │   ├── PlayArea.java                              # Tells which cells are free and when the snake leaves or fills the field
 │   │   ├── PlayAreaListener.java                      # Hears the free cells
 │   │   ├── Position.java                              # Moves by an offset in the field and compares itself with another
 │   │   ├── PositionBuilder.java                       # Receives a cell's column and row
 │   │   ├── Score.java                                 # Counts the meals the snake eats
-│   │   ├── ScoreBuilder.java                          # Receives the user points
-│   │   └── Snake.java                                 # Moves, turns, grows when it eats, keeps the food off its body and reports whether it crashed
+│   │   ├── ScoreBuilder.java                          # Receives the player's points
+│   │   └── Snake.java                                 # Moves, turns, grows when it eats, keeps the food off its body and reports whether it hit itself
 │   ├── infrastructure/
 │   │   └── SwingClock.java                            # Ticks the game with a Swing timer
 │   └── presentation/
@@ -184,7 +184,7 @@ SnakeGame/
         │   └── SnakeTest.java                         # Checks every rule the snake follows on the field
         ├── unit/
         │   ├── DirectionTest.java                     # Checks that a heading moves a cell one step
-        │   ├── PlayAreaTest.java                      # Checks which cells belong to the field and which ones are free
+        │   ├── PlayAreaTest.java                      # Checks which cells are free and when the snake leaves or fills the field
         │   ├── PositionTest.java                      # Checks how a cell moves and compares itself with others
         │   └── ScoreTest.java                         # Checks that the score counts meals and starts over
         ├── DummyGameListener.java                     # Double for tests that don't check game events

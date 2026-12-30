@@ -7,8 +7,6 @@ import domain.PlayArea;
 import domain.Position;
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PlayAreaTest {
     private final PlayArea area = new PlayArea(30, 20);
@@ -17,15 +15,17 @@ class PlayAreaTest {
     private final List<Position> filling = List.of(new Position(0, 0), new Position(1, 0));
 
     @Test
-    void contains_whenThePositionIsInside_returnsTrue() {
-        boolean inside = area.contains(new Position(29, 19));
-        assertTrue(inside);
+    void report_whenTheHeadIsOnTheLastCell_advancesTheGame() {
+        MockGameListener listener = new MockGameListener(GameEvent.ADVANCE);
+        area.report(new Position(29, 19), body, listener);
+        listener.verify();
     }
 
     @Test
-    void contains_whenThePositionIsOutside_returnsFalse() {
-        boolean inside = area.contains(new Position(30, 19));
-        assertFalse(inside);
+    void report_whenTheHeadLeavesTheArea_endsTheGame() {
+        MockGameListener listener = new MockGameListener(GameEvent.END);
+        area.report(new Position(30, 19), body, listener);
+        listener.verify();
     }
 
     @Test
@@ -45,14 +45,14 @@ class PlayAreaTest {
     @Test
     void report_whenACellIsFree_advancesTheGame() {
         MockGameListener listener = new MockGameListener(GameEvent.ADVANCE);
-        pair.report(body, listener);
+        pair.report(body.getFirst(), body, listener);
         listener.verify();
     }
 
     @Test
     void report_whenTheBodyFillsTheArea_winsTheGame() {
         MockGameListener listener = new MockGameListener(GameEvent.WIN);
-        pair.report(filling, listener);
+        pair.report(filling.getFirst(), filling, listener);
         listener.verify();
     }
 }

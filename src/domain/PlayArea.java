@@ -12,17 +12,21 @@ public final class PlayArea {
         this.rows = rows;
     }
 
-    public boolean contains(Position position) {
-        return position.isWithin(columns, rows);
-    }
-
     public void exclude(List<Position> body, PlayAreaListener listener) {
         if (!isFull(body)) {
             listener.onExclude(gather(body));
         }
     }
 
-    public void report(List<Position> body, GameListener listener) {
+    public void report(Position head, List<Position> body, GameListener listener) {
+        if (head.isWithin(columns, rows)) {
+            announce(body, listener);
+        } else {
+            listener.onEnd();
+        }
+    }
+
+    private void announce(List<Position> body, GameListener listener) {
         if (isFull(body)) {
             listener.onWin();
         } else {
