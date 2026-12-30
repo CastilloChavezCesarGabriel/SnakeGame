@@ -8,16 +8,12 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import javax.swing.JPanel;
 
-import presentation.victory.SwingCheeringHeadline;
 import presentation.newgame.SwingNewGameDialog;
-import presentation.dialog.SwingStillHeadline;
-import presentation.design.Ink;
+import presentation.Ink;
 
 public final class SwingBoard extends JPanel implements GameListener {
     private static final Color CHECKER = new Color(30, 30, 52);
     private static final Color BORDER = new Color(55, 55, 85);
-    private static final String GAME_OVER = "Game over!";
-    private static final String WIN = "You win!";
     private final ShowGameUseCase showGame;
     private final SwingGrid grid;
     private final SwingNewGameDialog newGame;
@@ -36,13 +32,13 @@ public final class SwingBoard extends JPanel implements GameListener {
 
     @Override
     public void onEnd() {
-        newGame.ask(this, new SwingStillHeadline(GAME_OVER));
+        newGame.ask(this);
         restore();
     }
 
     @Override
     public void onWin() {
-        newGame.celebrate(this, new SwingCheeringHeadline(WIN));
+        newGame.celebrate(this);
         restore();
     }
 

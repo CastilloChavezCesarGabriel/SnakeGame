@@ -6,8 +6,8 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import javax.swing.JPanel;
-import presentation.design.Ink;
-import presentation.design.Typeface;
+import presentation.Ink;
+import presentation.Typeface;
 
 public final class SwingTitleScreen extends JPanel {
     private static final Color MUTED = new Color(148, 163, 184);

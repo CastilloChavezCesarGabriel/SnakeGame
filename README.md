@@ -134,9 +134,6 @@ SnakeGame/
 │       │   ├── SnakeView.java                         # Draws each segment of the snake as a rounded cell
 │       │   ├── SwingBoard.java                        # Draws the field and the game, repaints after each step and opens the new game dialogue when the snake crashes or wins
 │       │   └── SwingGrid.java                         # Converts cells to pixels
-│       ├── design/
-│       │   ├── Ink.java                               # Tints shapes and text in the two shared colours
-│       │   └── Typeface.java                          # Sets the font family based on a weight and size
 │       ├── dialog/
 │       │   ├── Headline.java                          # Writes a dialogue's message on its card
 │       │   ├── SwingDialog.java                       # Dialogue that blocks the game, closes only through one of its options and answers only to the mouse
@@ -160,9 +157,11 @@ SnakeGame/
 │       │   ├── SwingConfetti.java                     # Lets confetti fall over the win dialogue for a few seconds
 │       │   ├── SwingConfettiParticle.java             # Falls and turns as one small square of confetti
 │       │   └── SwingTimeline.java                     # Measures how long an animation has run and asks for its next frame
-│       └── window/
-│           ├── SwingOverlay.java                      # Fades a dark layer away over the window so each new screen appears gradually
-│           └── SwingWindow.java                       # Application window that opens on the title screen, shows the board on top of it and goes back
+│       ├── window/
+│       │   ├── SwingOverlay.java                      # Fades a dark layer away over the window so each new screen appears gradually
+│       │   └── SwingWindow.java                       # Application window that opens on the title screen, shows the board on top of it and goes back
+│       ├── Ink.java                                   # Tints shapes and text in the two shared colours
+│       └── Typeface.java                              # Sets the font family based on a weight and size
 └── test/
     ├── application/
     │   ├── integration/

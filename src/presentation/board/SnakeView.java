@@ -3,7 +3,7 @@ package presentation.board;
 import domain.PositionBuilder;
 import java.awt.Color;
 import java.awt.Graphics2D;
-import presentation.design.Ink;
+import presentation.Ink;
 
 public final class SnakeView implements PositionBuilder {
     private static final Color EDGE = new Color(34, 150, 74);

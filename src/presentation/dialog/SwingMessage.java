@@ -7,7 +7,7 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import javax.swing.BorderFactory;
 import javax.swing.JPanel;
-import presentation.design.Ink;
+import presentation.Ink;
 
 public final class SwingMessage extends JPanel {
     private static final int WIDTH = 300;

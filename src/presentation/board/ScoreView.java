@@ -3,7 +3,7 @@ package presentation.board;
 import domain.ScoreBuilder;
 import java.awt.Color;
 import java.awt.Graphics2D;
-import presentation.design.Typeface;
+import presentation.Typeface;
 
 public final class ScoreView implements ScoreBuilder {
     private static final Color LABEL = new Color(226, 232, 240);

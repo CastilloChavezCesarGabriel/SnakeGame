@@ -40,7 +40,5 @@ public final class SwingConfetti extends JComponent {
         for (int count = 0; count < COUNT; count++) {
             particles.add(new SwingConfettiParticle(random));
         }
-
-        setVisible(true);
     }
 }

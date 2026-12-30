@@ -3,8 +3,8 @@ package presentation.dialog;
 import java.awt.Component;
 import java.awt.FontMetrics;
 import java.awt.Graphics2D;
-import presentation.design.Ink;
-import presentation.design.Typeface;
+import presentation.Ink;
+import presentation.Typeface;
 
 public final class SwingStillHeadline implements Headline {
     private static final int FONT_SIZE = 24;

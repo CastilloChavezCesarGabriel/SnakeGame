@@ -8,8 +8,8 @@ import java.awt.Point;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import presentation.window.SwingWindow;
-import presentation.design.Ink;
-import presentation.design.Typeface;
+import presentation.Ink;
+import presentation.Typeface;
 
 public final class SwingStartButton extends MouseAdapter {
     private static final int WIDTH = 160;

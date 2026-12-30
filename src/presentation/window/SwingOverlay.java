@@ -7,7 +7,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JComponent;
 import javax.swing.Timer;
-import presentation.design.Ink;
+import presentation.Ink;
 
 public final class SwingOverlay extends JComponent implements ActionListener {
     private static final int FRAME_DELAY = 15;
