@@ -1,6 +1,6 @@
 # Snake Game
 
-This Java desktop application recreates the famous Snake Game to allow players steer a snake across a grid to eat food and gain points.
+This Java desktop application recreates the classic Snake Game to allow players steer a snake across a grid to eat food and gain points.
 
 ## Features
 
