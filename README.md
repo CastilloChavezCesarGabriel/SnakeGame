@@ -278,4 +278,4 @@ Creative Commons Attribution 4.0 International Licence (CC BY 4.0).
 
 ## Acknowledgements
 
-This project takes design advice from *Clean Architecture* by Robert C. Martin, from Codigus and tech companies' official documentation.
+This project takes design advice from *Clean Architecture* by Robert C. Martin, from Codigus and official documentation from tech companies.
